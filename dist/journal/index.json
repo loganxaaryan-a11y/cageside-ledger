@@ -3,6 +3,16 @@
     "id": "ufc-saudi-arabia-20261205",
     "event": "UFC Fight Night: Adesanya vs. Magomedov",
     "date": "2026-12-05",
+    "asOf": "2026-11-28T14:06:04+00:00",
+    "file": "journal/ufc-saudi-arabia-20261205-20261128T140604.csv",
+    "count": 14,
+    "issued": 5,
+    "fingerprint": "73441ec738c388626692214c07dcfc5659dca9904a6f06c84e15570066ec7d75"
+  },
+  {
+    "id": "ufc-saudi-arabia-20261205",
+    "event": "UFC Fight Night: Adesanya vs. Magomedov",
+    "date": "2026-12-05",
     "asOf": "2026-11-27T20:04:08+00:00",
     "file": "journal/ufc-saudi-arabia-20261205-20261127T200408.csv",
     "count": 14,
