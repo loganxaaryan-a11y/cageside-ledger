@@ -3,6 +3,16 @@
     "id": "ufc-600061401",
     "event": "UFC 335: Oliveira vs Lopes",
     "date": "2026-12-12",
+    "asOf": "2026-12-08T08:42:54+00:00",
+    "file": "journal/ufc-600061401-20261208T084254.csv",
+    "count": 13,
+    "issued": 10,
+    "fingerprint": "46de3df0f708281633c04cc798de2af23b6afc81be4d733bf83cbbf8a779a29b"
+  },
+  {
+    "id": "ufc-600061401",
+    "event": "UFC 335: Oliveira vs Lopes",
+    "date": "2026-12-12",
     "asOf": "2026-12-08T08:24:25+00:00",
     "file": "journal/ufc-600061401-20261208T082425.csv",
     "count": 13,
