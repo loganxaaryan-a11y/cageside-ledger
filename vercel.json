@@ -1,4 +1,12 @@
 {
   "framework": null,
-  "outputDirectory": "dist"
+  "outputDirectory": "dist",
+  "routes": [
+    {
+      "src": "/(data\\.json|results\\.json|refresh\\.json|journal/[a-zA-Z0-9_./-]+)",
+      "dest": "https://raw.githubusercontent.com/loganxaaryan-a11y/cageside-ledger/main/dist/$1",
+      "headers": {"Cache-Control": "no-cache, max-age=0, must-revalidate"}
+    },
+    {"handle": "filesystem"}
+  ]
 }

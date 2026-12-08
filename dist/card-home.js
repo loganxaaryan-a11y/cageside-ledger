@@ -9,10 +9,10 @@ let homeFilter='all',homeQuery='';
 function cardHome(){
  const v=data.supplementValidation,rows=data.card,full=rows.filter(f=>f.p!=null).length;
  const finished=data.archive[data.event.id]?.bouts||{};
- const done=f=>Object.hasOwn(finished,f.a.name+'|'+f.b.name);
+ const done=f=>{const r=finished[f.a.name+'|'+f.b.name]||finished[f.b.name+'|'+f.a.name];return r && LedgerAudit.row(r).status!=='Pending'};
  if(rows.length && rows.every(done))return head('No remaining fights',data.event.event+' is complete.','Home')+'<button data-tab="results">View card results →</button>';
  if(typeof restoreDraft==='function')restoreDraft();
- const top='<div class="cardmast"><div><div class="cap">Card overview</div><h1>'+esc(data.event.event)+'</h1><p>'+esc(day(data.event.date)+' · '+data.event.venue)+'</p></div><div class="headcounts"><strong>'+full+'</strong> CL-1 picks <strong>'+(rows.length-full)+'</strong> limited-history reads</div></div>';
+ const top='<div class="cardmast"><div><div class="cap">Card overview</div><h1>'+esc(data.event.event)+'</h1><p>'+esc(day(data.event.date)+' · '+data.event.venue)+'</p></div><div class="headcounts"><strong>'+full+'</strong> CL-1 picks <strong>'+rows.filter(f=>f.p==null&&f.limited!=null).length+'</strong> limited-history reads</div></div>';
  const q=homeQuery.trim().toLowerCase();
  const matches=f=>{
   if(done(f))return false;
@@ -56,7 +56,7 @@ function resultsView(){
     const o=LedgerAudit.outcome(r,key);
     return '<p>'+name+' · issued '+percent(r[key])+' · '+(o?'Occurred: '+(o.actual?'Yes':'No')+' · Brier '+o.brier.toFixed(3):'Not scored')+'</p>';
    }).join('');
-   return '<article class="panel"><small>'+esc(r.status+' · '+r.tier)+'</small><h3>'+esc(r.a)+' vs '+esc(r.b)+'</h3><p>'+esc(r.label)+' · '+esc(r.pick||r.label)+' '+percent(r.chance)+' · '+esc(grade)+'</p><b>Result · '+esc(r.winner||'No decisive winner')+' '+esc(r.method)+'</b>'+props+'<small>Forecast · '+esc(when(r.issued))+'</small></article>';
+   return '<article class="panel"><small>'+esc(r.status+' · '+r.tier)+'</small><h3>'+esc(r.a)+' vs '+esc(r.b)+'</h3><p>'+esc(r.label)+' · '+esc(r.pick||r.label)+' '+percent(r.chance)+' · '+esc(grade)+'</p><b>Result · '+esc(r.winner||'No decisive winner')+' '+esc(r.method)+'</b>'+props+'<small>Forecast · '+esc(r.issued?when(r.issued):'None issued')+'</small></article>';
   }).join('');
   return '<section class="stack"><h2>'+esc(card.name)+'</h2><p>'+audit.pending+' pending · '+audit.voids+' void · '+audit.rows.filter(r=>r.status==='Settled'&&r.p===null).length+' settled without winner forecast</p>'+stats+'<div class="boutgrid">'+cards+'</div></section>';
  }).join('');

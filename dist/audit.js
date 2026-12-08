@@ -4,7 +4,7 @@ const LedgerAudit = (() => {
  const valid = p => typeof p === 'number' && Number.isFinite(p) && p >= 0 && p <= 1;
  function row(r) {
   const p = valid(r.p_a) ? r.p_a : valid(r.p_limited) ? r.p_limited : null;
-  const tier = valid(r.p_a) ? 'CL-1' : 'Limited history';
+  const tier = valid(r.p_a) ? 'CL-1' : valid(r.p_limited) ? 'Limited history' : 'No winner forecast';
   const decisive = r.winner === r.a || r.winner === r.b;
   const voided = /draw|no contest|cancel|void/i.test(r.method || '') || r.status === 'void';
   const status = voided ? 'Void' : decisive ? 'Settled' : 'Pending';

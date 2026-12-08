@@ -6,4 +6,5 @@ def fighter_key(name):
     key = re.sub('[^a-z0-9]', '', ascii_name.lower())
     # UFC's jose-henrique athlete URL identifies José Souza. The odds and bio
     # feeds retain Henrique while the Macau fight sheet uses Souza.
-    return 'josehenrique' if key == 'josesouza' else key
+    return {'josesouza':'josehenrique', 'mehemmedeliosmanli':'mahammadaliosmanli',
+            'matthieulethoduclos':'matthieuduclos'}.get(key,key)

@@ -1,0 +1,65 @@
+name: Refresh Cageside Ledger
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '13 */6 * * 1-4'
+    - cron: '13,43 * * * 0,5,6'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/cageside.yml'
+      - 'research/*.py'
+      - 'tests/**'
+permissions:
+  contents: write
+concurrency:
+  group: cageside-public-refresh
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'numpy==2.2.6' 'scikit-learn==1.6.1' 'lxml==5.4.0'
+      - id: results
+        continue-on-error: true
+        run: python research/refresh_public.py --results-only
+      - id: card
+        continue-on-error: true
+        run: python research/refresh_public.py
+      - name: Keep last complete projections on source failure
+        env:
+          CARD: ${{ steps.card.outcome }}
+          RESULTS: ${{ steps.results.outcome }}
+        run: |
+          if [ "$CARD" != success ]; then
+            git restore -- dist/data.json dist/journal research/event.json research/card.csv dist/refresh.json
+            git clean -fd -- dist/journal
+          fi
+          if [ "$RESULTS" != success ]; then git restore -- dist/results.json; fi
+      - run: |
+          python tests/refresh_cases.py
+          node tests/audit.cjs
+          node --check dist/app.js
+          node --check dist/card-home.js
+          git diff --exit-code -- 'research/*weights*.json' research/report-v1.json research/supplement-v1.json
+      - name: Publish verified data
+        run: |
+          git add dist/data.json dist/results.json dist/refresh.json dist/journal research/event.json research/card.csv
+          git diff --cached --quiet && exit 0
+          git -c user.name=github-actions[bot] -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m 'Refresh verified UFC card and results'
+          git push origin HEAD:main
+      - name: Verify public data
+        run: python tests/verify_published.py
+      - name: Report upstream failures
+        if: steps.card.outcome != 'success' || steps.results.outcome != 'success'
+        run: exit 1

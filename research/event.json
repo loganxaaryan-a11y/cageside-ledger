@@ -1,76 +1,133 @@
 {
-  "id": "ufc-saudi-arabia-20261205",
-  "event": "UFC Fight Night: Adesanya vs. Magomedov",
-  "date": "2026-12-05",
-  "venue": "The Venue · Riyadh, Saudi Arabia",
-  "asOf": "2026-11-28T19:56:58+00:00",
-  "firstBoutAt": "2026-12-05T15:00:00+00:00",
-  "mainCount": 6,
-  "oddsLabel": "DraftKings · Nov 28, 2:56 PM ET",
+  "id": "ufc-600061401",
+  "espnId": "600061401",
+  "event": "UFC 335: Oliveira vs. Lopes",
+  "date": "2026-12-12",
+  "firstBoutAt": "2026-12-12T22:00:00+00:00",
+  "venue": "T-Mobile Arena \u00b7 Las Vegas",
+  "mainCount": 5,
+  "oddsLabel": "DraftKings via ESPN \u00b7 paired current moneylines",
   "sources": [
-    ["Official card and start time", "https://www.ufc.com/event/ufc-fight-night-december-05-2026"],
-    ["DraftKings moneylines", "https://www.sportsline.com/ufc/event/31001871/odds/"]
+    [
+      "Official card and start",
+      "https://www.ufc.com/event/ufc-335"
+    ],
+    [
+      "ESPN event",
+      "https://www.espn.com/mma/fightcenter/_/id/600061401/league/ufc"
+    ]
   ],
-  "scouting": {
-    "Yaroslav Amosov": {
-      "note": "The UFCStats refresh contains two UFC bouts, while the current odds board lists a 30-1 professional record. CL-1 therefore withholds and Supplement-1 treats the matchup as limited history.",
-      "source": "https://www.sportsline.com/ufc/odds/"
+  "moneylines": {
+    "Charles Oliveira|Diego Lopes": {
+      "book": "DraftKings",
+      "lines": [
+        -142,
+        120
+      ],
+      "source": "https://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600061401/competitions/401913649/odds",
+      "observed": "2026-12-08T08:19:32+00:00"
     },
-    "Levan Chokheli": {
-      "note": "The UFCStats refresh contains one UFC bout; the current odds board lists a 15-3 professional record. Regional fights are not substituted for UFC round statistics.",
-      "source": "https://github.com/Greco1899/scrape_ufc_stats"
+    "Alex Pereira|Sergei Pavlovich": {
+      "book": "DraftKings",
+      "lines": [
+        180,
+        -218
+      ],
+      "source": "https://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600061401/competitions/401928327/odds",
+      "observed": "2026-12-08T08:19:32+00:00"
     },
-    "Islam Dulatov": {
-      "note": "The UFCStats refresh contains one UFC bout; the current odds board lists a 12-1 professional record. The official page confirms Chokheli as the current opponent.",
-      "source": "https://www.ufc.com/event/ufc-fight-night-december-05-2026"
+    "Brandon Moreno|Charles Johnson": {
+      "book": "DraftKings",
+      "lines": [
+        -238,
+        195
+      ],
+      "source": "https://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600061401/competitions/401913651/odds",
+      "observed": "2026-12-08T08:19:32+00:00"
     },
-    "Mairon Santos": {
-      "note": "Three UFC bouts are present in the refreshed history; the current odds board lists an 18-1 professional record. The opponent has no completed UFCStats bout, so the winner read remains limited-history.",
-      "source": "https://github.com/Greco1899/scrape_ufc_stats"
+    "King Green|Jared Gordon": {
+      "book": "DraftKings",
+      "lines": [
+        -245,
+        200
+      ],
+      "source": "https://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600061401/competitions/401938585/odds",
+      "observed": "2026-12-08T08:19:32+00:00"
     },
-    "Akbar Abdullaev": {
-      "note": "No completed UFCStats bout is available before this card; the current odds board lists a 14-0 professional record. Unknown UFC round statistics stay unknown.",
-      "source": "https://www.sportsline.com/ufc/odds/"
+    "Damian Pinas|Chris Ewert": {
+      "book": "DraftKings",
+      "lines": [
+        -800,
+        550
+      ],
+      "source": "https://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600061401/competitions/401938150/odds",
+      "observed": "2026-12-08T08:19:32+00:00"
     },
-    "Magomed Tuchalov": {
-      "note": "One UFC bout is present in the refreshed history; the current odds board lists a 7-0 professional record. Ion Cutelaba has extensive UFC history, but CL-1 requires minimum coverage on both sides.",
-      "source": "https://github.com/Greco1899/scrape_ufc_stats"
+    "Kyler Phillips|Ethyn Ewing": {
+      "book": "DraftKings",
+      "lines": [
+        220,
+        -270
+      ],
+      "source": "https://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600061401/competitions/401936138/odds",
+      "observed": "2026-12-08T08:19:32+00:00"
     },
-    "Bruno Silva": {
-      "note": "The source contains multiple fighters that normalize to Bruno Silva. Identity is ambiguous in the frozen matcher, so CL-1 withholds rather than attaching another Bruno Silva's history; the official card confirms the flyweight matchup with Jafel Filho.",
-      "source": "https://www.ufc.com/event/ufc-fight-night-december-05-2026"
+    "Chase Hooper|Chris Padilla": {
+      "book": "DraftKings",
+      "lines": [
+        154,
+        -185
+      ],
+      "source": "https://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600061401/competitions/401937587/odds",
+      "observed": "2026-12-08T08:19:32+00:00"
     },
-    "Uran Satybaldiev": {
-      "note": "Two UFC bouts are present in the refreshed history; the current odds board lists a 9-1 professional record. The opponent has no completed UFCStats bout.",
-      "source": "https://github.com/Greco1899/scrape_ufc_stats"
+    "Chris Gutierrez|Cody Haddon": {
+      "book": "DraftKings",
+      "lines": [
+        270,
+        -340
+      ],
+      "source": "https://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600061401/competitions/401937588/odds",
+      "observed": "2026-12-08T08:19:32+00:00"
     },
-    "Ivan Gnizditskiy": {
-      "note": "No completed UFCStats bout is available before this card; the current odds board lists a 5-0 professional record. The official page confirms Satybaldiev as the current opponent.",
-      "source": "https://www.sportsline.com/ufc/odds/"
+    "Quentin Pasley|Junior Tafa": {
+      "book": "DraftKings",
+      "lines": [
+        -345,
+        275
+      ],
+      "source": "https://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600061401/competitions/401930356/odds",
+      "observed": "2026-12-08T08:19:32+00:00"
     },
-    "Pavel Andrusca": {
-      "note": "One UFC bout is present in the refreshed history; the current odds board lists a 9-0 professional record. The opponent has no completed UFCStats bout.",
-      "source": "https://github.com/Greco1899/scrape_ufc_stats"
+    "Jacqueline Cavalcanti|Michelle Montague": {
+      "book": "DraftKings",
+      "lines": [
+        140,
+        -166
+      ],
+      "source": "https://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600061401/competitions/401936998/odds",
+      "observed": "2026-12-08T08:19:32+00:00"
     },
-    "Mahammadali Osmanli": {
-      "note": "No completed UFCStats bout is available before this card; the current odds board lists a 13-2 professional record. The official page confirms Andrusca as the current opponent.",
-      "source": "https://www.sportsline.com/ufc/odds/"
+    "Malcolm Wellmaker|John Yannis": {
+      "book": "DraftKings",
+      "lines": [
+        -175,
+        145
+      ],
+      "source": "https://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600061401/competitions/401938970/odds",
+      "observed": "2026-12-08T08:19:32+00:00"
     },
-    "Modestino Rodrigues": {
-      "note": "No completed UFCStats bout is available before this card; the current odds board lists an 8-1 professional record. The opponent has one UFCStats bout, so CL-1 withholds.",
-      "source": "https://www.sportsline.com/ufc/odds/"
-    },
-    "Abdul Hussein": {
-      "note": "One UFC bout is present for each side. DraftKings did not display both sides of this matchup at observation time, so the ledger leaves the entire same-book pair unpriced.",
-      "source": "https://www.sportsline.com/ufc/odds/"
+    "Angela Hill|Shanelle Dyer": {
+      "book": "DraftKings",
+      "lines": [
+        200,
+        -245
+      ],
+      "source": "https://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600061401/competitions/401938971/odds",
+      "observed": "2026-12-08T08:19:32+00:00"
     }
   },
-  "scoutingAsOf": "2026-11-24T14:04:13+00:00",
   "propQuotes": {},
-  "ufcStatsBlobIds": {
-    "ufc_fighter_tott.csv": "48e195d5b60c8f26b961c9d5367820d65912a579",
-    "ufc_event_details.csv": "3d4d5a12f405fa783b9a5db5351051dd8619084c",
-    "ufc_fight_results.csv": "2676a4a098f83676c99ec1d143cc681ee4f86870",
-    "ufc_fight_stats.csv": "76f0626399b7350f4789ba78cc7e02976e27dee8"
-  }
+  "statsRevision": "35c0f2295ca3988d81a88d09fb6a0946b1b3e5f1",
+  "asOf": "2026-12-08T08:19:32+00:00"
 }
