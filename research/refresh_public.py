@@ -265,12 +265,14 @@ def main():
         meta['asOf']=old['asOf'] if unchanged else now.isoformat()
         save(RESEARCH/'event.json',meta)
         (RESEARCH/'card.csv').write_text(buf.getvalue())
-        subprocess.run([sys.executable,RESEARCH/'model.py',folder],check=True)
+        if not unchanged:
+            subprocess.run([sys.executable,RESEARCH/'model.py',folder],check=True)
         data=json.loads((DIST/'data.json').read_text())
         validate(data,rows)
         if dt.datetime.now(UTC)>=instant(meta['firstBoutAt']):
             raise ValueError('Event began during refresh')
-        subprocess.run([sys.executable,RESEARCH/'journal.py',folder],check=True)
+        if not unchanged:
+            subprocess.run([sys.executable,RESEARCH/'journal.py',folder],check=True)
         from paper_watch import record_watch
         record_watch(ROOT,folder,dt.datetime.now(UTC))
     save(DIST/'refresh.json',dict(checkedAt=now.isoformat(),status='Verified',eventId=meta['id'],priced=len(meta['moneylines']),bouts=len(rows)))
