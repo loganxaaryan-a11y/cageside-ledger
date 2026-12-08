@@ -19,12 +19,14 @@ function cardHome(){
   if(q&&!(f.a.name.toLowerCase().includes(q)||f.b.name.toLowerCase().includes(q)||(f.division||'').toLowerCase().includes(q)))return false;
   const w=winnerRead(f);
   if(homeFilter==='cl1')return f.p!=null;
-  if(homeFilter==='strong')return w.chance!=null&&w.chance>=.6;
+  if(homeFilter==='strong'){
+   const market=markets(f)[0];
+   return f.p!=null && Math.max(f.p,1-f.p)>=.70 && market!=null && market!==.5 && (f.p>.5)===(market>.5);
+  }
   if(homeFilter==='tossup')return w.chance!=null&&w.chance<.51;
-  if(homeFilter==='vet')return !!f.vet;
   return true;
  };
- const controls='<div class="homecontrols"><div class="tabs">'+[['all','All'],['cl1','CL-1'],['strong','60%+ lean'],['tossup','Toss-ups'],['vet','Veteran rule']].map(([k,n])=>'<button type="button" class="'+(homeFilter===k?'active':'')+'" data-hfilter="'+k+'">'+n+'</button>').join('')+'</div><input id="homesearch" class="searchbox" type="search" value="'+esc(homeQuery)+'" placeholder="Filter fighter or division…" aria-label="Filter fights"></div>';
+ const controls='<div class="homecontrols"><div class="tabs">'+[['all','All'],['cl1','CL-1'],['strong','70%+ · market agrees'],['tossup','Toss-ups']].map(([k,n])=>'<button type="button" class="'+(homeFilter===k?'active':'')+'" data-hfilter="'+k+'">'+n+'</button>').join('')+'</div><input id="homesearch" class="searchbox" type="search" value="'+esc(homeQuery)+'" placeholder="Filter fighter or division…" aria-label="Filter fights"></div>';
  function group(title,list,start){
   const visible=list.map((f,j)=>({f,idx:start+j})).filter(({f})=>matches(f));
   if(!visible.length)return '';
@@ -34,8 +36,7 @@ function cardHome(){
    const gapTag=gap==null?'':'<span class="tag '+(gap>=3?'gap-pos':gap<=-3?'gap-neg':'grey')+'">'+(gap>=0?'+':'')+gap.toFixed(1)+' pp vs mkt</span>';
    const split=probA==null?'':'<div class="splitwrap"><div class="splitbar"><i style="width:'+(probA*100).toFixed(1)+'%"></i><b style="width:'+((1-probA)*100).toFixed(1)+'%"></b></div><div class="splitnums"><span>'+esc(short(f.a.name))+' '+odds(f.lines[0])+'</span><span>'+esc(short(f.b.name))+' '+odds(f.lines[1])+'</span></div></div>';
    const legKey=probA==null?'distance':(probA>=.5?'winA':'winB'),inSlip=typeof slip==='object'&&slip[cardKey(f)]?.key===legKey;
-   const shadow=f.strikingShadow==null?'':'<p class="testcopy">Experimental · '+esc(f.strikingShadow>=.5?f.a.name:f.b.name)+' '+percent(Math.max(f.strikingShadow,1-f.strikingShadow))+' with opponent-adjusted recent striking</p>';
-   return '<article class="panel boutcard"><div class="bouttop"><span class="cap">'+esc(f.division)+' · '+esc(p.rounds??'—')+' rds</span>'+gapTag+'</div><h3><button class="textbtn" data-open="'+idx+'">'+esc(f.a.name)+' <em>vs</em> '+esc(f.b.name)+'</button></h3><div class="pickread"><div><small>'+esc(w.tier)+'</small><b>'+esc(w.label)+'</b></div><strong>'+percent(w.chance)+'</strong></div>'+split+'<div class="outcomes">'+[['Distance',p.distance],['KO/TKO/DQ',p.ko],['Submission',p.submission]].map(([k,x])=>'<div><small>'+k+'</small><b>'+percent(x)+'</b></div>').join('')+'</div>'+shadow+'<div class="boutfoot"><small class="muted">'+f.a.total+' / '+f.b.total+' UFC bouts</small><button type="button" class="quickbtn '+(inSlip?'on':'')+'" data-leg="'+idx+'" data-key="'+legKey+'">'+(inSlip?'In parlay ✓':'+ Parlay')+'</button></div></article>';
+   return '<article class="panel boutcard"><div class="bouttop"><span class="cap">'+esc(f.division)+' · '+esc(p.rounds??'—')+' rds</span>'+gapTag+'</div><h3><button class="textbtn" data-open="'+idx+'">'+esc(f.a.name)+' <em>vs</em> '+esc(f.b.name)+'</button></h3><div class="pickread"><div><small>'+esc(w.tier)+'</small><b>'+esc(w.label)+'</b></div><strong>'+percent(w.chance)+'</strong></div>'+split+'<div class="outcomes">'+[['Distance',p.distance],['KO/TKO/DQ',p.ko],['Submission',p.submission]].map(([k,x])=>'<div><small>'+k+'</small><b>'+percent(x)+'</b></div>').join('')+'</div><div class="boutfoot"><small class="muted">'+f.a.total+' / '+f.b.total+' UFC bouts</small><button type="button" class="quickbtn '+(inSlip?'on':'')+'" data-leg="'+idx+'" data-key="'+legKey+'">'+(inSlip?'In parlay ✓':'+ Parlay')+'</button></div></article>';
   }).join('')+'</div></section>';
  }
  const mainHtml=group('Main card',rows.slice(0,data.event.mainCount),0),preHtml=group('Prelims',rows.slice(data.event.mainCount),data.event.mainCount);
