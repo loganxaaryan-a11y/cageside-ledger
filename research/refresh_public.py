@@ -122,6 +122,9 @@ def current_card(event, old, now):
         raise ValueError('Unverified future start')
     matches = scoreboard_bouts(event)
     old_quotes = old.get('moneylines', {}) if old.get('espnId') == event['id'] else {}
+    divisions = {'Flyweight','Bantamweight','Featherweight','Lightweight','Welterweight',
+                 'Middleweight','Light Heavyweight','Heavyweight','Catchweight',
+                 "Women's Strawweight","Women's Flyweight","Women's Bantamweight","Women's Featherweight"}
     def read_fight(f):
         names = f['names']
         match = matches.get(pair(names))
@@ -143,7 +146,15 @@ def current_card(event, old, now):
                 prev = old_quotes.get('|'.join(names), {})
                 if all(prev.get(k) == quote[k] for k in ('source','book','lines')):
                     quote['observed'] = prev['observed']
-        return dict(zip(FIELDS, [*names, f['division'], *lines, rounds if rounds in (3,5) else None])), quote
+        division = f['division']
+        if division not in divisions:
+            label = (match or {}).get('type', {}).get('abbreviation', '')
+            if label.startswith('W '):
+                label = "Women's " + label[2:]
+            division = 'Catchweight' if label == 'Catch Weight' else label
+            if division not in divisions:
+                raise ValueError(f"Unrecognized division for {names}: {f['division']}")
+        return dict(zip(FIELDS, [*names, division, *lines, rounds if rounds in (3,5) else None])), quote
     if not title.startswith('UFC') or sum(pair(f['names']) in matches for f in fights) < len(fights)/2:
         raise ValueError('Insufficient agreement on the event identity')
     with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
