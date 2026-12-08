@@ -1,8 +1,8 @@
 fighter_a,fighter_b,division,odds_a,odds_b,scheduled_rounds
-Charles Oliveira,Diego Lopes,Lightweight,-142,120,5
+Charles Oliveira,Diego Lopes,Lightweight,-148,124,5
 Alex Pereira,Sergei Pavlovich,Heavyweight,160,-192,5
 Brandon Moreno,Charles Johnson,Flyweight,-238,195,3
-King Green,Jared Gordon,Catchweight,-245,200,3
+King Green,Jared Gordon,Catchweight,-238,195,3
 Damian Pinas,Chris Ewert,Light Heavyweight,-850,575,3
 Kyler Phillips,Ethyn Ewing,Bantamweight,225,-278,3
 Chase Hooper,Chris Padilla,Lightweight,154,-185,3
@@ -11,4 +11,4 @@ Quentin Pasley,Junior Tafa,Light Heavyweight,-345,275,3
 Jacqueline Cavalcanti,Michelle Montague,Women's Bantamweight,136,-162,3
 Malcolm Wellmaker,John Yannis,Featherweight,-155,130,3
 Angela Hill,Shanelle Dyer,Women's Strawweight,200,-245,3
-Roque Conceicao,Nilson Rojas,Flyweight,,,3
+Roque Conceição,Nilson Rojas,Flyweight,-218,180,3
