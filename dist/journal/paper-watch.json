@@ -1,0 +1,146 @@
+{
+  "ufc-600061401|Alex Pereira|Sergei Pavlovich|younger vs declining veteran": {
+    "event": "ufc-600061401",
+    "date": "2026-12-12",
+    "names": [
+      "Alex Pereira",
+      "Sergei Pavlovich"
+    ],
+    "rule": "younger vs declining veteran",
+    "pick": "Sergei Pavlovich",
+    "line": -218,
+    "book": "DraftKings",
+    "source": "https://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600061401/competitions/401928327/odds",
+    "observed": "2026-12-08T08:19:32+00:00",
+    "recorded": "2026-12-08T08:38:39.385997+00:00",
+    "statsThrough": "2026-11-21"
+  },
+  "ufc-600061401|Jared Gordon|King Green|quick-return favorite": {
+    "event": "ufc-600061401",
+    "date": "2026-12-12",
+    "names": [
+      "King Green",
+      "Jared Gordon"
+    ],
+    "rule": "quick-return favorite",
+    "pick": "King Green",
+    "line": -245,
+    "book": "DraftKings",
+    "source": "https://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600061401/competitions/401938585/odds",
+    "observed": "2026-12-08T08:19:32+00:00",
+    "recorded": "2026-12-08T08:38:39.385997+00:00",
+    "statsThrough": "2026-11-21"
+  },
+  "ufc-600061401|Chris Ewert|Damian Pinas|quick-return favorite": {
+    "event": "ufc-600061401",
+    "date": "2026-12-12",
+    "names": [
+      "Damian Pinas",
+      "Chris Ewert"
+    ],
+    "rule": "quick-return favorite",
+    "pick": "Damian Pinas",
+    "line": -800,
+    "book": "DraftKings",
+    "source": "https://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600061401/competitions/401938150/odds",
+    "observed": "2026-12-08T08:19:32+00:00",
+    "recorded": "2026-12-08T08:38:39.385997+00:00",
+    "statsThrough": "2026-11-21"
+  },
+  "ufc-600061401|Chase Hooper|Chris Padilla|model picks underdog": {
+    "event": "ufc-600061401",
+    "date": "2026-12-12",
+    "names": [
+      "Chase Hooper",
+      "Chris Padilla"
+    ],
+    "rule": "model picks underdog",
+    "pick": "Chase Hooper",
+    "line": 154,
+    "book": "DraftKings",
+    "source": "https://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600061401/competitions/401937587/odds",
+    "observed": "2026-12-08T08:19:32+00:00",
+    "recorded": "2026-12-08T08:38:39.385997+00:00",
+    "statsThrough": "2026-11-21"
+  },
+  "ufc-600061401|Chris Gutierrez|Cody Haddon|70% model and market agree": {
+    "event": "ufc-600061401",
+    "date": "2026-12-12",
+    "names": [
+      "Chris Gutierrez",
+      "Cody Haddon"
+    ],
+    "rule": "70% model and market agree",
+    "pick": "Cody Haddon",
+    "line": -340,
+    "book": "DraftKings",
+    "source": "https://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600061401/competitions/401937588/odds",
+    "observed": "2026-12-08T08:19:32+00:00",
+    "recorded": "2026-12-08T08:38:39.385997+00:00",
+    "statsThrough": "2026-11-21"
+  },
+  "ufc-600061401|Jacqueline Cavalcanti|Michelle Montague|model picks underdog": {
+    "event": "ufc-600061401",
+    "date": "2026-12-12",
+    "names": [
+      "Jacqueline Cavalcanti",
+      "Michelle Montague"
+    ],
+    "rule": "model picks underdog",
+    "pick": "Jacqueline Cavalcanti",
+    "line": 140,
+    "book": "DraftKings",
+    "source": "https://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600061401/competitions/401936998/odds",
+    "observed": "2026-12-08T08:19:32+00:00",
+    "recorded": "2026-12-08T08:38:39.385997+00:00",
+    "statsThrough": "2026-11-21"
+  },
+  "ufc-600061401|Jacqueline Cavalcanti|Michelle Montague|striker with 75% takedown defense": {
+    "event": "ufc-600061401",
+    "date": "2026-12-12",
+    "names": [
+      "Jacqueline Cavalcanti",
+      "Michelle Montague"
+    ],
+    "rule": "striker with 75% takedown defense",
+    "pick": "Jacqueline Cavalcanti",
+    "line": 140,
+    "book": "DraftKings",
+    "source": "https://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600061401/competitions/401936998/odds",
+    "observed": "2026-12-08T08:19:32+00:00",
+    "recorded": "2026-12-08T08:38:39.385997+00:00",
+    "statsThrough": "2026-11-21"
+  },
+  "ufc-600061401|John Yannis|Malcolm Wellmaker|quick-return favorite": {
+    "event": "ufc-600061401",
+    "date": "2026-12-12",
+    "names": [
+      "Malcolm Wellmaker",
+      "John Yannis"
+    ],
+    "rule": "quick-return favorite",
+    "pick": "Malcolm Wellmaker",
+    "line": -175,
+    "book": "DraftKings",
+    "source": "https://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600061401/competitions/401938970/odds",
+    "observed": "2026-12-08T08:19:32+00:00",
+    "recorded": "2026-12-08T08:38:39.385997+00:00",
+    "statsThrough": "2026-11-21"
+  },
+  "ufc-600061401|Angela Hill|Shanelle Dyer|70% model and market agree": {
+    "event": "ufc-600061401",
+    "date": "2026-12-12",
+    "names": [
+      "Angela Hill",
+      "Shanelle Dyer"
+    ],
+    "rule": "70% model and market agree",
+    "pick": "Shanelle Dyer",
+    "line": -245,
+    "book": "DraftKings",
+    "source": "https://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600061401/competitions/401938971/odds",
+    "observed": "2026-12-08T08:19:32+00:00",
+    "recorded": "2026-12-08T08:38:39.385997+00:00",
+    "statsThrough": "2026-11-21"
+  }
+}

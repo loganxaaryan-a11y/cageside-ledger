@@ -271,6 +271,8 @@ def main():
         if dt.datetime.now(UTC)>=instant(meta['firstBoutAt']):
             raise ValueError('Event began during refresh')
         subprocess.run([sys.executable,RESEARCH/'journal.py',folder],check=True)
+        from paper_watch import record_watch
+        record_watch(ROOT,folder,dt.datetime.now(UTC))
     save(DIST/'refresh.json',dict(checkedAt=now.isoformat(),status='Verified',eventId=meta['id'],priced=len(meta['moneylines']),bouts=len(rows)))
     print(meta['event'],len(rows),'bouts;',len(meta['moneylines']),'paired DraftKings lines; stats through',data['statsThrough'])
 

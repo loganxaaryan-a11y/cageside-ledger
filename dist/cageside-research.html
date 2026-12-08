@@ -1,0 +1,1080 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cageside Ledger | Matchup research</title><style>body{max-width:960px;margin:3rem auto;padding:0 18px;color:#21322c;font:17px/1.55 system-ui}h1,h2{line-height:1.15}h2{margin-top:2em}table{border-collapse:collapse;font-size:14px;width:100%}td,th{padding:6px;border-bottom:1px solid #cbd8cc;text-align:right}td:first-child,th:first-child{text-align:left}.scroll{overflow-x:auto}thead{background:#eef3ed}a{color:#065c48}</style><main>
+<h1>Cageside Ledger matchup research</h1>
+<p>8 December 2026 · Historical experiments and forward paper tracking</p>
+<p>The strongest recurring favorite signal was the recent finish history of both fighters. The most interesting new style interaction was the striking side’s prior takedown defense. Among established contenders, taking the higher-ranked fighter alone was only slightly better than a coin flip.</p>
+<h2>How the experiments were measured</h2>
+<p>The common fight set has 1,996 decisive UFC bouts from January 2023 through November 21, 2026. Development covers 2023–24. The later historical check starts in January 2025. Closing probabilities cover matched bouts through October 10, 2026; paired American odds and archived ranks end March 28, 2026. Sample sizes therefore differ. Eligibility and pre-fight statistics follow the frozen Cageside reconstruction. History accumulates after all fights on a date. Cohorts overlap. Multiple comparisons and previous exploration of these dates make the results exploratory.</p>
+<h2>Winner selection and price</h2>
+<p>Market favorites priced at 70% or higher after removing margin won 119/140 in the later sample. The younger fighter facing a declining veteran won 54/69. Both are useful for explaining likely winners. On comparable priced veteran fights, the younger side won 31/40 and the market favorite won 32/40. The old +200 longshot rule returned −11.4% early and −28.5% later. Keep it as an archived hypothesis. A separate model-picked underdog rule swung from −14.5% to +23.1%, so it needs prospective evidence.</p>
+<h2>Recent finishes, activity and experience</h2>
+<p>When both fighters had at most one KO/TKO or submission in their last three appearances, favorites won 111/149 early and 118/158 later. Both wins and losses count toward finish history. Historical one-unit returns were +10.2% and +10.4% on the separate paired-price archive. The later event-bootstrap interval was −3.5% to +24.0%. Neither the later quick-return signal nor the turnaround in veteran-versus-novice fights supports a blanket experience adjustment.</p>
+<h2>Contenders and style interactions</h2>
+<p>Top-10 and top-five groups require an archived rank for both fighters in the bout division. Zero, the champion slot, is included. Missing ranks are unknown. These are retrospectively archived matchup ranks without independently verified publication timestamps. Title bouts use the UFCStats weight-class description; they are a separate sample. The model row uses CL-1 when eligible and the frozen limited-history model otherwise.</p>
+<p>The takedown-oriented side needed at least 4 attempts and 1.5 completions per 15 minutes. The striking-oriented opponent attempted at most 2 takedowns per 15 and had a net significant-strike rate of at least +0.5 per minute. Both needed CL-1 eligibility and 30 prior measured minutes. These definitions identify a narrow statistical matchup; they miss clinch control, judo entries and submission threats from guard.</p>
+<p>Against opponents with at least 75% measured takedown defense, the striking side won 11/17 early and 14/20 later. With lower defense it won 16/32 and 12/27. The higher-defense comparison includes only 37 fights, sometimes with few takedown attempts faced. Only 27 fights satisfied both the style and top-10 definitions across periods. Matchup history, odds, and classification are potential confounders.</p>
+<div class="scroll"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>rule</th>
+      <th>period</th>
+      <th>Test side wins</th>
+      <th>Closing matches</th>
+      <th>Matched: test / favorite wins</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>CL-1 all</td>
+      <td>2023–24</td>
+      <td>393/635</td>
+      <td>627</td>
+      <td>390 / 442</td>
+    </tr>
+    <tr>
+      <td>CL-1 all</td>
+      <td>2025 onward</td>
+      <td>404/621</td>
+      <td>569</td>
+      <td>377 / 400</td>
+    </tr>
+    <tr>
+      <td>Top 10 both / model</td>
+      <td>2023–24</td>
+      <td>68/114</td>
+      <td>110</td>
+      <td>66 / 77</td>
+    </tr>
+    <tr>
+      <td>Top 10 both / model</td>
+      <td>2025 onward</td>
+      <td>54/77</td>
+      <td>76</td>
+      <td>54 / 52</td>
+    </tr>
+    <tr>
+      <td>Top 10 both / higher rank</td>
+      <td>2023–24</td>
+      <td>61/114</td>
+      <td>110</td>
+      <td>60 / 77</td>
+    </tr>
+    <tr>
+      <td>Top 10 both / higher rank</td>
+      <td>2025 onward</td>
+      <td>41/77</td>
+      <td>76</td>
+      <td>41 / 52</td>
+    </tr>
+    <tr>
+      <td>Top 5 both / model</td>
+      <td>2023–24</td>
+      <td>29/51</td>
+      <td>47</td>
+      <td>27 / 27</td>
+    </tr>
+    <tr>
+      <td>Top 5 both / model</td>
+      <td>2025 onward</td>
+      <td>22/34</td>
+      <td>34</td>
+      <td>22 / 20</td>
+    </tr>
+    <tr>
+      <td>Top 5 both / higher rank</td>
+      <td>2023–24</td>
+      <td>27/51</td>
+      <td>47</td>
+      <td>26 / 27</td>
+    </tr>
+    <tr>
+      <td>Top 5 both / higher rank</td>
+      <td>2025 onward</td>
+      <td>20/34</td>
+      <td>34</td>
+      <td>20 / 20</td>
+    </tr>
+    <tr>
+      <td>Title fights / model</td>
+      <td>2023–24</td>
+      <td>24/39</td>
+      <td>36</td>
+      <td>22 / 25</td>
+    </tr>
+    <tr>
+      <td>Title fights / model</td>
+      <td>2025 onward</td>
+      <td>22/35</td>
+      <td>31</td>
+      <td>22 / 18</td>
+    </tr>
+    <tr>
+      <td>Both ranked / model</td>
+      <td>2023–24</td>
+      <td>118/186</td>
+      <td>182</td>
+      <td>116 / 133</td>
+    </tr>
+    <tr>
+      <td>Both ranked / model</td>
+      <td>2025 onward</td>
+      <td>82/120</td>
+      <td>117</td>
+      <td>82 / 77</td>
+    </tr>
+    <tr>
+      <td>Both ranked / higher rank</td>
+      <td>2023–24</td>
+      <td>95/186</td>
+      <td>182</td>
+      <td>94 / 133</td>
+    </tr>
+    <tr>
+      <td>Both ranked / higher rank</td>
+      <td>2025 onward</td>
+      <td>62/120</td>
+      <td>117</td>
+      <td>61 / 77</td>
+    </tr>
+    <tr>
+      <td>Style match</td>
+      <td>2023–24</td>
+      <td>22/49</td>
+      <td>49</td>
+      <td>22 / 35</td>
+    </tr>
+    <tr>
+      <td>Style match</td>
+      <td>2025 onward</td>
+      <td>21/47</td>
+      <td>43</td>
+      <td>18 / 28</td>
+    </tr>
+    <tr>
+      <td>Striker defense &gt;=75%</td>
+      <td>2023–24</td>
+      <td>6/17</td>
+      <td>17</td>
+      <td>6 / 16</td>
+    </tr>
+    <tr>
+      <td>Striker defense &gt;=75%</td>
+      <td>2025 onward</td>
+      <td>6/20</td>
+      <td>19</td>
+      <td>5 / 11</td>
+    </tr>
+    <tr>
+      <td>Striker defense &lt;75%</td>
+      <td>2023–24</td>
+      <td>16/32</td>
+      <td>32</td>
+      <td>16 / 19</td>
+    </tr>
+    <tr>
+      <td>Striker defense &lt;75%</td>
+      <td>2025 onward</td>
+      <td>15/27</td>
+      <td>24</td>
+      <td>13 / 17</td>
+    </tr>
+    <tr>
+      <td>Both top 10 style</td>
+      <td>2023–24</td>
+      <td>9/14</td>
+      <td>14</td>
+      <td>9 / 8</td>
+    </tr>
+    <tr>
+      <td>Both top 10 style</td>
+      <td>2025 onward</td>
+      <td>6/13</td>
+      <td>13</td>
+      <td>6 / 6</td>
+    </tr>
+    <tr>
+      <td>Younger by 5+ / top 10</td>
+      <td>2023–24</td>
+      <td>33/49</td>
+      <td>47</td>
+      <td>31 / 38</td>
+    </tr>
+    <tr>
+      <td>Younger by 5+ / top 10</td>
+      <td>2025 onward</td>
+      <td>23/31</td>
+      <td>31</td>
+      <td>23 / 20</td>
+    </tr>
+  </tbody>
+</table></div>
+<h2>Forward journal</h2>
+<p>At the first qualifying pre-event check for each bout and rule, the public updater freezes the fighter, DraftKings quote, source, observation time and history cutoff. Results attach by event and exact pairing. Filters include low-finish favorites, quick-return favorites, 70% model and market agreement, veteran decline, model-picked underdogs and the 75%-defense style hypothesis. These records are paper selections. Several rules can flag the same bout. The model coefficients remain frozen. The first live research card is UFC 335.</p>
+<h2>Appendix A · All 23 winner and price rules</h2>
+<div class="scroll"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>rule</th>
+      <th>period</th>
+      <th>n</th>
+      <th>hit</th>
+      <th>priced</th>
+      <th>roi</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>CL-1, any lean</td>
+      <td>2023–24</td>
+      <td>635</td>
+      <td>61.9%</td>
+      <td>499</td>
+      <td>-1.0%</td>
+    </tr>
+    <tr>
+      <td>CL-1, any lean</td>
+      <td>2025 onward</td>
+      <td>621</td>
+      <td>65.1%</td>
+      <td>376</td>
+      <td>8.6%</td>
+    </tr>
+    <tr>
+      <td>CL-1, 51% minimum</td>
+      <td>2023–24</td>
+      <td>602</td>
+      <td>63.0%</td>
+      <td>474</td>
+      <td>-0.1%</td>
+    </tr>
+    <tr>
+      <td>CL-1, 51% minimum</td>
+      <td>2025 onward</td>
+      <td>594</td>
+      <td>65.7%</td>
+      <td>360</td>
+      <td>7.8%</td>
+    </tr>
+    <tr>
+      <td>CL-1, 60% minimum</td>
+      <td>2023–24</td>
+      <td>306</td>
+      <td>71.9%</td>
+      <td>241</td>
+      <td>6.5%</td>
+    </tr>
+    <tr>
+      <td>CL-1, 60% minimum</td>
+      <td>2025 onward</td>
+      <td>314</td>
+      <td>68.8%</td>
+      <td>185</td>
+      <td>1.1%</td>
+    </tr>
+    <tr>
+      <td>CL-1, 70% minimum</td>
+      <td>2023–24</td>
+      <td>80</td>
+      <td>71.2%</td>
+      <td>64</td>
+      <td>0.6%</td>
+    </tr>
+    <tr>
+      <td>CL-1, 70% minimum</td>
+      <td>2025 onward</td>
+      <td>107</td>
+      <td>78.5%</td>
+      <td>62</td>
+      <td>5.0%</td>
+    </tr>
+    <tr>
+      <td>CL-1, 80% minimum</td>
+      <td>2023–24</td>
+      <td>9</td>
+      <td>77.8%</td>
+      <td>8</td>
+      <td>2.5%</td>
+    </tr>
+    <tr>
+      <td>CL-1, 80% minimum</td>
+      <td>2025 onward</td>
+      <td>7</td>
+      <td>100.0%</td>
+      <td>6</td>
+      <td>18.3%</td>
+    </tr>
+    <tr>
+      <td>Model pick younger by 5+ years</td>
+      <td>2023–24</td>
+      <td>244</td>
+      <td>68.4%</td>
+      <td>201</td>
+      <td>1.6%</td>
+    </tr>
+    <tr>
+      <td>Model pick younger by 5+ years</td>
+      <td>2025 onward</td>
+      <td>245</td>
+      <td>71.0%</td>
+      <td>145</td>
+      <td>12.5%</td>
+    </tr>
+    <tr>
+      <td>Model pick leads Elo by 100+</td>
+      <td>2023–24</td>
+      <td>9</td>
+      <td>88.9%</td>
+      <td>9</td>
+      <td>35.5%</td>
+    </tr>
+    <tr>
+      <td>Model pick leads Elo by 100+</td>
+      <td>2025 onward</td>
+      <td>11</td>
+      <td>72.7%</td>
+      <td>5</td>
+      <td>28.5%</td>
+    </tr>
+    <tr>
+      <td>Model pick leads net striking by 1+/min</td>
+      <td>2023–24</td>
+      <td>267</td>
+      <td>65.2%</td>
+      <td>220</td>
+      <td>-1.3%</td>
+    </tr>
+    <tr>
+      <td>Model pick leads net striking by 1+/min</td>
+      <td>2025 onward</td>
+      <td>284</td>
+      <td>68.3%</td>
+      <td>175</td>
+      <td>11.3%</td>
+    </tr>
+    <tr>
+      <td>Model pick leads takedowns by 1+/15 min</td>
+      <td>2023–24</td>
+      <td>232</td>
+      <td>65.9%</td>
+      <td>184</td>
+      <td>7.0%</td>
+    </tr>
+    <tr>
+      <td>Model pick leads takedowns by 1+/15 min</td>
+      <td>2025 onward</td>
+      <td>232</td>
+      <td>67.2%</td>
+      <td>145</td>
+      <td>10.1%</td>
+    </tr>
+    <tr>
+      <td>Model pick won more of last 3</td>
+      <td>2023–24</td>
+      <td>297</td>
+      <td>65.3%</td>
+      <td>242</td>
+      <td>-1.9%</td>
+    </tr>
+    <tr>
+      <td>Model pick won more of last 3</td>
+      <td>2025 onward</td>
+      <td>292</td>
+      <td>65.8%</td>
+      <td>167</td>
+      <td>1.0%</td>
+    </tr>
+    <tr>
+      <td>Model pick leads age (5y) and Elo (100)</td>
+      <td>2023–24</td>
+      <td>2</td>
+      <td>100.0%</td>
+      <td>2</td>
+      <td>16.2%</td>
+    </tr>
+    <tr>
+      <td>Model pick leads age (5y) and Elo (100)</td>
+      <td>2025 onward</td>
+      <td>0</td>
+      <td>—</td>
+      <td>0</td>
+      <td>—</td>
+    </tr>
+    <tr>
+      <td>Pick younger vs declining veteran</td>
+      <td>2023–24</td>
+      <td>57</td>
+      <td>70.2%</td>
+      <td>46</td>
+      <td>-0.5%</td>
+    </tr>
+    <tr>
+      <td>Pick younger vs declining veteran</td>
+      <td>2025 onward</td>
+      <td>69</td>
+      <td>78.3%</td>
+      <td>40</td>
+      <td>6.3%</td>
+    </tr>
+    <tr>
+      <td>All market favorites (CL-1 eligible)</td>
+      <td>2023–24</td>
+      <td>498</td>
+      <td>70.7%</td>
+      <td>498</td>
+      <td>3.0%</td>
+    </tr>
+    <tr>
+      <td>All market favorites (CL-1 eligible)</td>
+      <td>2025 onward</td>
+      <td>373</td>
+      <td>69.7%</td>
+      <td>373</td>
+      <td>-1.5%</td>
+    </tr>
+    <tr>
+      <td>Market favorite 70%+ no-vig</td>
+      <td>2023–24</td>
+      <td>157</td>
+      <td>82.8%</td>
+      <td>157</td>
+      <td>3.0%</td>
+    </tr>
+    <tr>
+      <td>Market favorite 70%+ no-vig</td>
+      <td>2025 onward</td>
+      <td>140</td>
+      <td>85.0%</td>
+      <td>140</td>
+      <td>5.1%</td>
+    </tr>
+    <tr>
+      <td>Model and market agree</td>
+      <td>2023–24</td>
+      <td>376</td>
+      <td>72.3%</td>
+      <td>376</td>
+      <td>3.7%</td>
+    </tr>
+    <tr>
+      <td>Model and market agree</td>
+      <td>2025 onward</td>
+      <td>288</td>
+      <td>75.0%</td>
+      <td>288</td>
+      <td>4.2%</td>
+    </tr>
+    <tr>
+      <td>Model 70%+ and market agree</td>
+      <td>2023–24</td>
+      <td>62</td>
+      <td>75.8%</td>
+      <td>62</td>
+      <td>-0.2%</td>
+    </tr>
+    <tr>
+      <td>Model 70%+ and market agree</td>
+      <td>2025 onward</td>
+      <td>58</td>
+      <td>82.8%</td>
+      <td>58</td>
+      <td>5.4%</td>
+    </tr>
+    <tr>
+      <td>Model picks market underdog</td>
+      <td>2023–24</td>
+      <td>122</td>
+      <td>34.4%</td>
+      <td>122</td>
+      <td>-14.5%</td>
+    </tr>
+    <tr>
+      <td>Model picks market underdog</td>
+      <td>2025 onward</td>
+      <td>85</td>
+      <td>48.2%</td>
+      <td>85</td>
+      <td>23.1%</td>
+    </tr>
+    <tr>
+      <td>Model favorite has 8pp+ over market</td>
+      <td>2023–24</td>
+      <td>40</td>
+      <td>72.5%</td>
+      <td>40</td>
+      <td>20.4%</td>
+    </tr>
+    <tr>
+      <td>Model favorite has 8pp+ over market</td>
+      <td>2025 onward</td>
+      <td>28</td>
+      <td>64.3%</td>
+      <td>28</td>
+      <td>3.2%</td>
+    </tr>
+    <tr>
+      <td>Model underdog has 8pp+ over market</td>
+      <td>2023–24</td>
+      <td>106</td>
+      <td>33.0%</td>
+      <td>106</td>
+      <td>-15.4%</td>
+    </tr>
+    <tr>
+      <td>Model underdog has 8pp+ over market</td>
+      <td>2025 onward</td>
+      <td>78</td>
+      <td>47.4%</td>
+      <td>78</td>
+      <td>23.8%</td>
+    </tr>
+    <tr>
+      <td>Archived longshot: +200, model 40–60%, gap 8pp+</td>
+      <td>2023–24</td>
+      <td>78</td>
+      <td>24.4%</td>
+      <td>78</td>
+      <td>-11.4%</td>
+    </tr>
+    <tr>
+      <td>Archived longshot: +200, model 40–60%, gap 8pp+</td>
+      <td>2025 onward</td>
+      <td>72</td>
+      <td>19.4%</td>
+      <td>72</td>
+      <td>-28.5%</td>
+    </tr>
+    <tr>
+      <td>Limited-history model, 51% minimum</td>
+      <td>2023–24</td>
+      <td>329</td>
+      <td>59.0%</td>
+      <td>254</td>
+      <td>-8.9%</td>
+    </tr>
+    <tr>
+      <td>Limited-history model, 51% minimum</td>
+      <td>2025 onward</td>
+      <td>352</td>
+      <td>62.8%</td>
+      <td>203</td>
+      <td>4.0%</td>
+    </tr>
+    <tr>
+      <td>Limited-history model, 70% minimum</td>
+      <td>2023–24</td>
+      <td>24</td>
+      <td>79.2%</td>
+      <td>20</td>
+      <td>14.7%</td>
+    </tr>
+    <tr>
+      <td>Limited-history model, 70% minimum</td>
+      <td>2025 onward</td>
+      <td>26</td>
+      <td>65.4%</td>
+      <td>21</td>
+      <td>6.7%</td>
+    </tr>
+    <tr>
+      <td>50/50 blend of market and CL-1</td>
+      <td>2023–24</td>
+      <td>498</td>
+      <td>69.7%</td>
+      <td>498</td>
+      <td>2.4%</td>
+    </tr>
+    <tr>
+      <td>50/50 blend of market and CL-1</td>
+      <td>2025 onward</td>
+      <td>373</td>
+      <td>69.7%</td>
+      <td>373</td>
+      <td>-0.5%</td>
+    </tr>
+  </tbody>
+</table></div>
+<h2>Appendix B · All 26 market situations</h2>
+<p>Expected is the average no-vig probability of the closing favorite. Gap is realized win rate minus expected. Finish counts KO/TKO and submission.</p>
+<div class="scroll"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>rule</th>
+      <th>window</th>
+      <th>n</th>
+      <th>wins</th>
+      <th>expected</th>
+      <th>gap</th>
+      <th>finish</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>All closing favorites</td>
+      <td>early</td>
+      <td>983</td>
+      <td>688</td>
+      <td>66.4%</td>
+      <td>3.6%</td>
+      <td>46.7%</td>
+    </tr>
+    <tr>
+      <td>All closing favorites</td>
+      <td>later</td>
+      <td>910</td>
+      <td>636</td>
+      <td>67.6%</td>
+      <td>2.3%</td>
+      <td>53.5%</td>
+    </tr>
+    <tr>
+      <td>Model disagrees with close</td>
+      <td>early</td>
+      <td>254</td>
+      <td>172</td>
+      <td>63.4%</td>
+      <td>4.3%</td>
+      <td>46.1%</td>
+    </tr>
+    <tr>
+      <td>Model disagrees with close</td>
+      <td>later</td>
+      <td>247</td>
+      <td>149</td>
+      <td>62.9%</td>
+      <td>-2.6%</td>
+      <td>55.5%</td>
+    </tr>
+    <tr>
+      <td>Close 50–60%</td>
+      <td>early</td>
+      <td>294</td>
+      <td>174</td>
+      <td>55.5%</td>
+      <td>3.6%</td>
+      <td>42.2%</td>
+    </tr>
+    <tr>
+      <td>Close 50–60%</td>
+      <td>later</td>
+      <td>248</td>
+      <td>147</td>
+      <td>55.1%</td>
+      <td>4.1%</td>
+      <td>48.8%</td>
+    </tr>
+    <tr>
+      <td>Close 60–70%</td>
+      <td>early</td>
+      <td>365</td>
+      <td>244</td>
+      <td>65.1%</td>
+      <td>1.8%</td>
+      <td>45.2%</td>
+    </tr>
+    <tr>
+      <td>Close 60–70%</td>
+      <td>later</td>
+      <td>312</td>
+      <td>198</td>
+      <td>65.3%</td>
+      <td>-1.8%</td>
+      <td>49.7%</td>
+    </tr>
+    <tr>
+      <td>Close 70–80%</td>
+      <td>early</td>
+      <td>219</td>
+      <td>179</td>
+      <td>74.5%</td>
+      <td>7.2%</td>
+      <td>48.9%</td>
+    </tr>
+    <tr>
+      <td>Close 70–80%</td>
+      <td>later</td>
+      <td>216</td>
+      <td>168</td>
+      <td>75.0%</td>
+      <td>2.8%</td>
+      <td>56.0%</td>
+    </tr>
+    <tr>
+      <td>Close 80%+</td>
+      <td>early</td>
+      <td>105</td>
+      <td>91</td>
+      <td>84.1%</td>
+      <td>2.6%</td>
+      <td>60.0%</td>
+    </tr>
+    <tr>
+      <td>Close 80%+</td>
+      <td>later</td>
+      <td>134</td>
+      <td>123</td>
+      <td>84.1%</td>
+      <td>7.7%</td>
+      <td>67.2%</td>
+    </tr>
+    <tr>
+      <td>Both have 5+ prior UFC appearances</td>
+      <td>early</td>
+      <td>402</td>
+      <td>283</td>
+      <td>65.1%</td>
+      <td>5.3%</td>
+      <td>45.3%</td>
+    </tr>
+    <tr>
+      <td>Both have 5+ prior UFC appearances</td>
+      <td>later</td>
+      <td>355</td>
+      <td>245</td>
+      <td>65.3%</td>
+      <td>3.7%</td>
+      <td>48.7%</td>
+    </tr>
+    <tr>
+      <td>Exactly one UFC debutant</td>
+      <td>early</td>
+      <td>164</td>
+      <td>117</td>
+      <td>68.4%</td>
+      <td>3.0%</td>
+      <td>50.0%</td>
+    </tr>
+    <tr>
+      <td>Exactly one UFC debutant</td>
+      <td>later</td>
+      <td>149</td>
+      <td>104</td>
+      <td>70.4%</td>
+      <td>-0.6%</td>
+      <td>61.7%</td>
+    </tr>
+    <tr>
+      <td>Favorite making UFC debut</td>
+      <td>early</td>
+      <td>91</td>
+      <td>64</td>
+      <td>66.9%</td>
+      <td>3.4%</td>
+      <td>50.5%</td>
+    </tr>
+    <tr>
+      <td>Favorite making UFC debut</td>
+      <td>later</td>
+      <td>110</td>
+      <td>81</td>
+      <td>69.5%</td>
+      <td>4.2%</td>
+      <td>67.3%</td>
+    </tr>
+    <tr>
+      <td>Underdog making UFC debut</td>
+      <td>early</td>
+      <td>113</td>
+      <td>81</td>
+      <td>68.8%</td>
+      <td>2.9%</td>
+      <td>47.8%</td>
+    </tr>
+    <tr>
+      <td>Underdog making UFC debut</td>
+      <td>later</td>
+      <td>89</td>
+      <td>61</td>
+      <td>69.4%</td>
+      <td>-0.9%</td>
+      <td>53.9%</td>
+    </tr>
+    <tr>
+      <td>Favorite 10+ fights, opponent &lt;=3</td>
+      <td>early</td>
+      <td>33</td>
+      <td>26</td>
+      <td>64.6%</td>
+      <td>14.2%</td>
+      <td>51.5%</td>
+    </tr>
+    <tr>
+      <td>Favorite 10+ fights, opponent &lt;=3</td>
+      <td>later</td>
+      <td>43</td>
+      <td>23</td>
+      <td>64.5%</td>
+      <td>-11.0%</td>
+      <td>53.5%</td>
+    </tr>
+    <tr>
+      <td>Underdog 10+ fights, favorite &lt;=3</td>
+      <td>early</td>
+      <td>57</td>
+      <td>45</td>
+      <td>68.7%</td>
+      <td>10.2%</td>
+      <td>47.4%</td>
+    </tr>
+    <tr>
+      <td>Underdog 10+ fights, favorite &lt;=3</td>
+      <td>later</td>
+      <td>79</td>
+      <td>56</td>
+      <td>70.6%</td>
+      <td>0.3%</td>
+      <td>49.4%</td>
+    </tr>
+    <tr>
+      <td>Favorite away 365+ days</td>
+      <td>early</td>
+      <td>84</td>
+      <td>59</td>
+      <td>63.1%</td>
+      <td>7.2%</td>
+      <td>40.5%</td>
+    </tr>
+    <tr>
+      <td>Favorite away 365+ days</td>
+      <td>later</td>
+      <td>66</td>
+      <td>39</td>
+      <td>63.8%</td>
+      <td>-4.8%</td>
+      <td>43.9%</td>
+    </tr>
+    <tr>
+      <td>Underdog away 365+ days</td>
+      <td>early</td>
+      <td>120</td>
+      <td>91</td>
+      <td>68.6%</td>
+      <td>7.2%</td>
+      <td>48.3%</td>
+    </tr>
+    <tr>
+      <td>Underdog away 365+ days</td>
+      <td>later</td>
+      <td>111</td>
+      <td>78</td>
+      <td>70.5%</td>
+      <td>-0.2%</td>
+      <td>59.5%</td>
+    </tr>
+    <tr>
+      <td>Favorite returns within 90 days</td>
+      <td>early</td>
+      <td>67</td>
+      <td>51</td>
+      <td>67.4%</td>
+      <td>8.7%</td>
+      <td>52.2%</td>
+    </tr>
+    <tr>
+      <td>Favorite returns within 90 days</td>
+      <td>later</td>
+      <td>57</td>
+      <td>46</td>
+      <td>70.2%</td>
+      <td>10.5%</td>
+      <td>68.4%</td>
+    </tr>
+    <tr>
+      <td>Underdog returns within 90 days</td>
+      <td>early</td>
+      <td>57</td>
+      <td>40</td>
+      <td>69.0%</td>
+      <td>1.2%</td>
+      <td>50.9%</td>
+    </tr>
+    <tr>
+      <td>Underdog returns within 90 days</td>
+      <td>later</td>
+      <td>57</td>
+      <td>39</td>
+      <td>67.9%</td>
+      <td>0.5%</td>
+      <td>52.6%</td>
+    </tr>
+    <tr>
+      <td>Favorite coming off KO loss</td>
+      <td>early</td>
+      <td>106</td>
+      <td>73</td>
+      <td>64.9%</td>
+      <td>4.0%</td>
+      <td>50.9%</td>
+    </tr>
+    <tr>
+      <td>Favorite coming off KO loss</td>
+      <td>later</td>
+      <td>80</td>
+      <td>50</td>
+      <td>64.7%</td>
+      <td>-2.2%</td>
+      <td>51.2%</td>
+    </tr>
+    <tr>
+      <td>Underdog coming off KO loss</td>
+      <td>early</td>
+      <td>153</td>
+      <td>109</td>
+      <td>69.0%</td>
+      <td>2.2%</td>
+      <td>56.9%</td>
+    </tr>
+    <tr>
+      <td>Underdog coming off KO loss</td>
+      <td>later</td>
+      <td>130</td>
+      <td>100</td>
+      <td>70.8%</td>
+      <td>6.1%</td>
+      <td>62.3%</td>
+    </tr>
+    <tr>
+      <td>Rematch</td>
+      <td>early</td>
+      <td>28</td>
+      <td>16</td>
+      <td>66.5%</td>
+      <td>-9.3%</td>
+      <td>46.4%</td>
+    </tr>
+    <tr>
+      <td>Rematch</td>
+      <td>later</td>
+      <td>20</td>
+      <td>12</td>
+      <td>61.8%</td>
+      <td>-1.8%</td>
+      <td>40.0%</td>
+    </tr>
+    <tr>
+      <td>Rematch: prior winner favored</td>
+      <td>early</td>
+      <td>14</td>
+      <td>9</td>
+      <td>66.4%</td>
+      <td>-2.1%</td>
+      <td>50.0%</td>
+    </tr>
+    <tr>
+      <td>Rematch: prior winner favored</td>
+      <td>later</td>
+      <td>12</td>
+      <td>6</td>
+      <td>60.7%</td>
+      <td>-10.7%</td>
+      <td>25.0%</td>
+    </tr>
+    <tr>
+      <td>Rematch: prior loser favored</td>
+      <td>early</td>
+      <td>7</td>
+      <td>4</td>
+      <td>65.5%</td>
+      <td>-8.3%</td>
+      <td>28.6%</td>
+    </tr>
+    <tr>
+      <td>Rematch: prior loser favored</td>
+      <td>later</td>
+      <td>7</td>
+      <td>5</td>
+      <td>63.1%</td>
+      <td>8.3%</td>
+      <td>71.4%</td>
+    </tr>
+    <tr>
+      <td>Five rounds</td>
+      <td>early</td>
+      <td>100</td>
+      <td>67</td>
+      <td>65.3%</td>
+      <td>1.7%</td>
+      <td>47.0%</td>
+    </tr>
+    <tr>
+      <td>Five rounds</td>
+      <td>later</td>
+      <td>87</td>
+      <td>55</td>
+      <td>65.2%</td>
+      <td>-2.0%</td>
+      <td>56.3%</td>
+    </tr>
+    <tr>
+      <td>Heavyweight</td>
+      <td>early</td>
+      <td>67</td>
+      <td>49</td>
+      <td>65.1%</td>
+      <td>8.1%</td>
+      <td>52.2%</td>
+    </tr>
+    <tr>
+      <td>Heavyweight</td>
+      <td>later</td>
+      <td>70</td>
+      <td>49</td>
+      <td>67.1%</td>
+      <td>2.9%</td>
+      <td>57.1%</td>
+    </tr>
+    <tr>
+      <td>Women’s bouts</td>
+      <td>early</td>
+      <td>177</td>
+      <td>125</td>
+      <td>66.0%</td>
+      <td>4.6%</td>
+      <td>29.4%</td>
+    </tr>
+    <tr>
+      <td>Women’s bouts</td>
+      <td>later</td>
+      <td>133</td>
+      <td>105</td>
+      <td>67.9%</td>
+      <td>11.1%</td>
+      <td>39.1%</td>
+    </tr>
+    <tr>
+      <td>Both finished in &gt;=2 of last 3</td>
+      <td>early</td>
+      <td>151</td>
+      <td>107</td>
+      <td>66.7%</td>
+      <td>4.2%</td>
+      <td>52.3%</td>
+    </tr>
+    <tr>
+      <td>Both finished in &gt;=2 of last 3</td>
+      <td>later</td>
+      <td>113</td>
+      <td>78</td>
+      <td>67.1%</td>
+      <td>1.9%</td>
+      <td>64.6%</td>
+    </tr>
+    <tr>
+      <td>Both finished in &lt;=1 of last 3</td>
+      <td>early</td>
+      <td>149</td>
+      <td>111</td>
+      <td>64.2%</td>
+      <td>10.3%</td>
+      <td>35.6%</td>
+    </tr>
+    <tr>
+      <td>Both finished in &lt;=1 of last 3</td>
+      <td>later</td>
+      <td>158</td>
+      <td>118</td>
+      <td>66.4%</td>
+      <td>8.3%</td>
+      <td>38.6%</td>
+    </tr>
+  </tbody>
+</table></div>
+<p><a href="https://github.com/loganxaaryan-a11y/cageside-ledger">Cageside Ledger source and frozen models</a> · <a href="https://github.com/Greco1899/scrape_ufc_stats">UFCStats history mirror</a> · <a href="https://cageside-ledger.vercel.app/#research">Live paper journal</a></p></main></html>

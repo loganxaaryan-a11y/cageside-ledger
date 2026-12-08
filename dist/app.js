@@ -59,7 +59,7 @@ function desk(){
  return head(data.event.event,day(data.event.date)+'  ·  '+data.event.venue,'Fight desk')+board+finishPanel+scouting(f)+'<div class="grid">'+tape+market+age+'<article class="panel"><div class="sectionhead"><h2>Recent form</h2><span class="tiny">OLDEST → NEWEST</span></div><div class="names"><span>'+esc(short(a.name))+'</span><span>'+form(a)+'</span></div><div class="names"><span>'+esc(short(b.name))+'</span><span>'+form(b)+'</span></div><details><summary>Inspect fight histories</summary><div class="history">'+hist(a)+hist(b)+'</div></details></article></div>'+sources();
 }
 function scanner(){
- const opts=[['all','All bouts'],['long','Long-odds review'],['vet','Veteran decline'],['thin','Thin history']];
+ const opts=[['all','All bouts'],['vet','Veteran decline'],['thin','Thin history']];
  const rows=data.card.map((f,i)=>{
   const market=markets(f),has=market[0]!=null,ix=has&&market[1]<market[0]?1:0,prob=has&&f.p!=null?money(f,ix):null,gap=prob!=null?(prob-market[ix])*100:null;
   return {f,i,market,has,ix,prob,gap,line:has?f.lines[ix]:null};
@@ -74,7 +74,7 @@ function record(){const r=data.report,v=r.vet,l=r.longshot;return head('Model re
 function journal(){return head('Forecast journal','Saved pre-fight forecasts and later results are recorded separately.','Audit trail')+'<div class="panel"><div class="sectionhead"><h2>Card snapshots</h2><span class="tiny">CL-1</span></div>'+ledger.map(x=>'<div class="journalrow"><b>'+esc(x.event)+'</b><p>'+when(x.asOf)+' · '+esc(x.count)+' bouts · '+esc(x.issued)+' forecasts</p><a href="'+esc(x.file)+'" download>Download forecast CSV ↓</a>'+((x.result||x.scored)?' · <a href="'+esc(x.result||x.scored)+'" download>'+ (x.result?'Download scored results':'Download partial results') +' ↓</a>':' · Awaiting scoring')+'</div>').join('')+'</div>'}
 function syncFmtUI(){document.querySelectorAll('.fmtgroup button').forEach(b=>{b.classList.toggle('active',b.dataset.fmt===oddsFormat);b.setAttribute('aria-pressed',b.dataset.fmt===oddsFormat)})}
 function render(){
- const views={home:cardHome,results:resultsView,desk,parlay,scanner,record,journal,sources:researchSources};if(!views[tab])tab='home';
+ const views={home:cardHome,research:researchView,results:resultsView,desk,parlay,scanner,record,journal,sources:researchSources};if(!views[tab])tab='home';
  $('nav').querySelectorAll('button').forEach(b=>{b.classList.toggle('active',b.dataset.tab===tab);b.setAttribute('aria-pressed',b.dataset.tab===tab)});
  syncFmtUI();
  main.innerHTML=views[tab]();$('#stamp').textContent='Forecast snapshot · '+when(data.event.asOf)+(data.refresh?' · Last successful check '+when(data.refresh.checkedAt)+' · '+data.refresh.status:'')
@@ -85,4 +85,4 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
 document.addEventListener('keydown',e=>{if(!data||tab!=='desk'||/INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName||''))return;if(e.key==='ArrowLeft'&&index>0){index--;render()}else if(e.key==='ArrowRight'&&index<data.card.length-1){index++;render()}});
 window.addEventListener('hashchange',()=>{if(data){tab=location.hash.slice(1)||'home';render()}});
 async function fetchJSON(path){const response=await fetch(path,{cache:'no-cache'});if(!response.ok)throw Error(response.status);return response.json()}
-Promise.all([fetchJSON('data.json'),fetchJSON('journal/index.json'),fetchJSON('results.json'),fetchJSON('evidence.json').catch(()=>null),fetchJSON('references.json').catch(()=>[]),fetchJSON('refresh.json').catch(()=>null)]).then(([d,j,archive,e,r,refresh])=>{data=d;data.refresh=refresh;data.archive=archive;ledger=j;evidence=e;refs=r;if(location.hash==='#sources')getPrivateStates();tab=location.hash.slice(1)||'home';render()}).catch(()=>{main.innerHTML='<div class="panel stack">The fight data could not load. <a href="">Reload the dashboard</a>.</div>'});
+Promise.all([fetchJSON('data.json'),fetchJSON('journal/index.json'),fetchJSON('results.json'),fetchJSON('evidence.json').catch(()=>null),fetchJSON('references.json').catch(()=>[]),fetchJSON('refresh.json').catch(()=>null),fetchJSON('journal/paper-watch.json').catch(()=>null)]).then(([d,j,archive,e,r,refresh,watch])=>{data=d;data.watch=watch;data.refresh=refresh;data.archive=archive;ledger=j;evidence=e;refs=r;if(location.hash==='#sources')getPrivateStates();tab=location.hash.slice(1)||'home';render()}).catch(()=>{main.innerHTML='<div class="panel stack">The fight data could not load. <a href="">Reload the dashboard</a>.</div>'});
