@@ -30,11 +30,11 @@
     "Alex Pereira|Sergei Pavlovich": {
       "book": "DraftKings",
       "lines": [
-        180,
-        -218
+        160,
+        -192
       ],
       "source": "https://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600061401/competitions/401928327/odds",
-      "observed": "2026-12-08T08:19:32+00:00"
+      "observed": "2026-12-08T17:32:38+00:00"
     },
     "Brandon Moreno|Charles Johnson": {
       "book": "DraftKings",
@@ -57,20 +57,20 @@
     "Damian Pinas|Chris Ewert": {
       "book": "DraftKings",
       "lines": [
-        -800,
-        550
+        -850,
+        575
       ],
       "source": "https://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600061401/competitions/401938150/odds",
-      "observed": "2026-12-08T08:19:32+00:00"
+      "observed": "2026-12-08T17:32:38+00:00"
     },
     "Kyler Phillips|Ethyn Ewing": {
       "book": "DraftKings",
       "lines": [
-        220,
-        -270
+        225,
+        -278
       ],
       "source": "https://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600061401/competitions/401936138/odds",
-      "observed": "2026-12-08T08:19:32+00:00"
+      "observed": "2026-12-08T17:32:38+00:00"
     },
     "Chase Hooper|Chris Padilla": {
       "book": "DraftKings",
@@ -102,20 +102,20 @@
     "Jacqueline Cavalcanti|Michelle Montague": {
       "book": "DraftKings",
       "lines": [
-        140,
-        -166
+        136,
+        -162
       ],
       "source": "https://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600061401/competitions/401936998/odds",
-      "observed": "2026-12-08T08:19:32+00:00"
+      "observed": "2026-12-08T17:32:38+00:00"
     },
     "Malcolm Wellmaker|John Yannis": {
       "book": "DraftKings",
       "lines": [
-        -175,
-        145
+        -155,
+        130
       ],
       "source": "https://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600061401/competitions/401938970/odds",
-      "observed": "2026-12-08T08:19:32+00:00"
+      "observed": "2026-12-08T17:32:38+00:00"
     },
     "Angela Hill|Shanelle Dyer": {
       "book": "DraftKings",
@@ -129,5 +129,5 @@
   },
   "propQuotes": {},
   "statsRevision": "35c0f2295ca3988d81a88d09fb6a0946b1b3e5f1",
-  "asOf": "2026-12-08T08:48:55+00:00"
+  "asOf": "2026-12-08T17:32:38+00:00"
 }
