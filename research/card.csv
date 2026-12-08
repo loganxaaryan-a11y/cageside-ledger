@@ -1,14 +1,14 @@
 fighter_a,fighter_b,division,odds_a,odds_b,scheduled_rounds
-Charles Oliveira,Diego Lopes,Poids légers,-142,120,5
-Alex Pereira,Sergei Pavlovich,Poids lourds,180,-218,5
-Brandon Moreno,Charles Johnson,Poids mouche,-238,195,3
-King Green,Jared Gordon,Poids concerté,-245,200,3
-Damian Pinas,Chris Ewert,Poids mi-lourds,-800,550,3
-Kyler Phillips,Ethyn Ewing,Poids coq,220,-270,3
-Chase Hooper,Chris Padilla,Poids légers,154,-185,3
-Chris Gutierrez,Cody Haddon,Poids coq,270,-340,3
-Quentin Pasley,Junior Tafa,Poids mi-lourds,-345,275,3
-Jacqueline Cavalcanti,Michelle Montague,Poids coq féminins,140,-166,3
-Malcolm Wellmaker,John Yannis,Poids plume,-175,145,3
-Angela Hill,Shanelle Dyer,Poids paille féminins,200,-245,3
-Roque Conceicao,Nilson Rojas,Poids mouche,,,3
+Charles Oliveira,Diego Lopes,Lightweight,-142,120,5
+Alex Pereira,Sergei Pavlovich,Heavyweight,180,-218,5
+Brandon Moreno,Charles Johnson,Flyweight,-238,195,3
+King Green,Jared Gordon,Catchweight,-245,200,3
+Damian Pinas,Chris Ewert,Light Heavyweight,-800,550,3
+Kyler Phillips,Ethyn Ewing,Bantamweight,220,-270,3
+Chase Hooper,Chris Padilla,Lightweight,154,-185,3
+Chris Gutierrez,Cody Haddon,Bantamweight,270,-340,3
+Quentin Pasley,Junior Tafa,Light Heavyweight,-345,275,3
+Jacqueline Cavalcanti,Michelle Montague,Women's Bantamweight,140,-166,3
+Malcolm Wellmaker,John Yannis,Featherweight,-175,145,3
+Angela Hill,Shanelle Dyer,Women's Strawweight,200,-245,3
+Roque Conceicao,Nilson Rojas,Flyweight,,,3
