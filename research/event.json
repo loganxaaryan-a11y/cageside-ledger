@@ -1,7 +1,7 @@
 {
   "id": "ufc-600061401",
   "espnId": "600061401",
-  "event": "UFC 335: Oliveira vs. Lopes",
+  "event": "UFC 335: Oliveira vs Lopes",
   "date": "2026-12-12",
   "firstBoutAt": "2026-12-12T22:00:00+00:00",
   "venue": "T-Mobile Arena \u00b7 Las Vegas",
@@ -129,5 +129,5 @@
   },
   "propQuotes": {},
   "statsRevision": "35c0f2295ca3988d81a88d09fb6a0946b1b3e5f1",
-  "asOf": "2026-12-08T08:19:32+00:00"
+  "asOf": "2026-12-08T08:24:25+00:00"
 }
