@@ -30,11 +30,11 @@
     "Alex Pereira|Sergei Pavlovich": {
       "book": "DraftKings",
       "lines": [
-        160,
-        -192
+        164,
+        -198
       ],
       "source": "https://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600061401/competitions/401928327/odds",
-      "observed": "2026-12-08T17:32:38+00:00"
+      "observed": "2026-12-09T11:21:21+00:00"
     },
     "Brandon Moreno|Charles Johnson": {
       "book": "DraftKings",
@@ -57,11 +57,11 @@
     "Damian Pinas|Chris Ewert": {
       "book": "DraftKings",
       "lines": [
-        -850,
-        575
+        -1100,
+        700
       ],
       "source": "https://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600061401/competitions/401938150/odds",
-      "observed": "2026-12-08T17:32:38+00:00"
+      "observed": "2026-12-09T11:21:21+00:00"
     },
     "Kyler Phillips|Ethyn Ewing": {
       "book": "DraftKings",
@@ -120,11 +120,11 @@
     "Angela Hill|Shanelle Dyer": {
       "book": "DraftKings",
       "lines": [
-        200,
-        -245
+        205,
+        -250
       ],
       "source": "https://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600061401/competitions/401938971/odds",
-      "observed": "2026-12-08T08:19:32+00:00"
+      "observed": "2026-12-09T11:21:21+00:00"
     },
     "Roque Concei\u00e7\u00e3o|Nilson Rojas": {
       "book": "DraftKings",
@@ -138,5 +138,5 @@
   },
   "propQuotes": {},
   "statsRevision": "35c0f2295ca3988d81a88d09fb6a0946b1b3e5f1",
-  "asOf": "2026-12-08T23:33:04+00:00"
+  "asOf": "2026-12-09T11:21:21+00:00"
 }
