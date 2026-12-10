@@ -3,6 +3,16 @@
     "id": "ufc-600061401",
     "event": "UFC 335: Oliveira vs Lopes",
     "date": "2026-12-12",
+    "asOf": "2026-12-10T22:43:18+00:00",
+    "file": "journal/ufc-600061401-20261210T224318.csv",
+    "count": 13,
+    "issued": 10,
+    "fingerprint": "680d15dc4ea8a868d45a490de6e5ce6818dea8817229f3c7e19829fb00eb5853"
+  },
+  {
+    "id": "ufc-600061401",
+    "event": "UFC 335: Oliveira vs Lopes",
+    "date": "2026-12-12",
     "asOf": "2026-12-10T03:00:22+00:00",
     "file": "journal/ufc-600061401-20261210T030022.csv",
     "count": 13,
@@ -87,7 +97,8 @@
     "file": "journal/ufc-saudi-arabia-20261205-20261128T195658.csv",
     "count": 14,
     "issued": 5,
-    "fingerprint": "96b36f31cb2b2e5745bb98449632c8e90964d4b697b1f105710bfc8da8b809d2"
+    "fingerprint": "96b36f31cb2b2e5745bb98449632c8e90964d4b697b1f105710bfc8da8b809d2",
+    "scored": "journal/ufc-saudi-arabia-20261205-20261128T195658-results-fb469ae99e.csv"
   },
   {
     "id": "ufc-saudi-arabia-20261205",
@@ -97,7 +108,8 @@
     "file": "journal/ufc-saudi-arabia-20261205-20261128T140604.csv",
     "count": 14,
     "issued": 5,
-    "fingerprint": "73441ec738c388626692214c07dcfc5659dca9904a6f06c84e15570066ec7d75"
+    "fingerprint": "73441ec738c388626692214c07dcfc5659dca9904a6f06c84e15570066ec7d75",
+    "scored": "journal/ufc-saudi-arabia-20261205-20261128T140604-results-fb469ae99e.csv"
   },
   {
     "id": "ufc-saudi-arabia-20261205",
@@ -107,7 +119,8 @@
     "file": "journal/ufc-saudi-arabia-20261205-20261127T200408.csv",
     "count": 14,
     "issued": 5,
-    "fingerprint": "dd6ce40cdea22816498d0f2c992b7fc54b07c8cee5b0ceb07498d80b7ca815f5"
+    "fingerprint": "dd6ce40cdea22816498d0f2c992b7fc54b07c8cee5b0ceb07498d80b7ca815f5",
+    "scored": "journal/ufc-saudi-arabia-20261205-20261127T200408-results-fb469ae99e.csv"
   },
   {
     "id": "ufc-saudi-arabia-20261205",
@@ -117,7 +130,8 @@
     "file": "journal/ufc-saudi-arabia-20261205-20261127T140056.csv",
     "count": 14,
     "issued": 5,
-    "fingerprint": "ab77dc23d2de1e5283ae9fb12aff2c06d0453d8212463d28692f2159aeaf5bf5"
+    "fingerprint": "ab77dc23d2de1e5283ae9fb12aff2c06d0453d8212463d28692f2159aeaf5bf5",
+    "scored": "journal/ufc-saudi-arabia-20261205-20261127T140056-results-fb469ae99e.csv"
   },
   {
     "id": "ufc-saudi-arabia-20261205",
@@ -127,7 +141,8 @@
     "file": "journal/ufc-saudi-arabia-20261205-20261126T195816.csv",
     "count": 14,
     "issued": 5,
-    "fingerprint": "bb8e19e9d5ceb993313792d659c7876771323c8cc4b5e1e67bcbf902f0fddfb4"
+    "fingerprint": "bb8e19e9d5ceb993313792d659c7876771323c8cc4b5e1e67bcbf902f0fddfb4",
+    "scored": "journal/ufc-saudi-arabia-20261205-20261126T195816-results-fb469ae99e.csv"
   },
   {
     "id": "ufc-saudi-arabia-20261205",
@@ -137,7 +152,8 @@
     "file": "journal/ufc-saudi-arabia-20261205-20261126T140459.csv",
     "count": 14,
     "issued": 5,
-    "fingerprint": "4967ed4679fc666c15b83c3b7273cc587ef9466532a8b0d756004f5dd957cf96"
+    "fingerprint": "4967ed4679fc666c15b83c3b7273cc587ef9466532a8b0d756004f5dd957cf96",
+    "scored": "journal/ufc-saudi-arabia-20261205-20261126T140459-results-fb469ae99e.csv"
   },
   {
     "id": "ufc-saudi-arabia-20261205",
@@ -147,7 +163,8 @@
     "file": "journal/ufc-saudi-arabia-20261205-20261125T200222.csv",
     "count": 14,
     "issued": 5,
-    "fingerprint": "2caea25eaea3a5a61902a7bd9bc083df2d0179fc56a1446eded28578f09099e1"
+    "fingerprint": "2caea25eaea3a5a61902a7bd9bc083df2d0179fc56a1446eded28578f09099e1",
+    "scored": "journal/ufc-saudi-arabia-20261205-20261125T200222-results-fb469ae99e.csv"
   },
   {
     "id": "ufc-saudi-arabia-20261205",
@@ -157,7 +174,8 @@
     "file": "journal/ufc-saudi-arabia-20261205-20261124T140413.csv",
     "count": 14,
     "issued": 5,
-    "fingerprint": "5f0acf05ef2e354c08ac26dab9d33ac15e0c0d3bc54b07ac82575120b66bff8e"
+    "fingerprint": "5f0acf05ef2e354c08ac26dab9d33ac15e0c0d3bc54b07ac82575120b66bff8e",
+    "scored": "journal/ufc-saudi-arabia-20261205-20261124T140413-results-fb469ae99e.csv"
   },
   {
     "id": "ufc-qatar-20261121",

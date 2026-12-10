@@ -30,11 +30,11 @@
     "Alex Pereira|Sergei Pavlovich": {
       "book": "DraftKings",
       "lines": [
-        160,
-        -192
+        154,
+        -185
       ],
       "source": "https://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600061401/competitions/401928327/odds",
-      "observed": "2026-12-10T03:00:22+00:00"
+      "observed": "2026-12-10T22:43:18+00:00"
     },
     "Brandon Moreno|Charles Johnson": {
       "book": "DraftKings",
@@ -48,11 +48,11 @@
     "King Green|Jared Gordon": {
       "book": "DraftKings",
       "lines": [
-        -238,
-        195
+        -230,
+        190
       ],
       "source": "https://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600061401/competitions/401938585/odds",
-      "observed": "2026-12-08T23:33:04+00:00"
+      "observed": "2026-12-10T22:43:18+00:00"
     },
     "Damian Pinas|Chris Ewert": {
       "book": "DraftKings",
@@ -66,11 +66,11 @@
     "Kyler Phillips|Ethyn Ewing": {
       "book": "DraftKings",
       "lines": [
-        225,
-        -278
+        230,
+        -285
       ],
       "source": "https://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600061401/competitions/401936138/odds",
-      "observed": "2026-12-08T17:32:38+00:00"
+      "observed": "2026-12-10T22:43:18+00:00"
     },
     "Chase Hooper|Chris Padilla": {
       "book": "DraftKings",
@@ -93,20 +93,20 @@
     "Quentin Pasley|Junior Tafa": {
       "book": "DraftKings",
       "lines": [
-        -355,
-        280
+        -345,
+        275
       ],
       "source": "https://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600061401/competitions/401930356/odds",
-      "observed": "2026-12-10T03:00:22+00:00"
+      "observed": "2026-12-10T22:43:18+00:00"
     },
     "Jacqueline Cavalcanti|Michelle Montague": {
       "book": "DraftKings",
       "lines": [
-        130,
-        -155
+        136,
+        -162
       ],
       "source": "https://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600061401/competitions/401936998/odds",
-      "observed": "2026-12-10T03:00:22+00:00"
+      "observed": "2026-12-10T22:43:18+00:00"
     },
     "Malcolm Wellmaker|John Yannis": {
       "book": "DraftKings",
@@ -129,14 +129,14 @@
     "Roque Concei\u00e7\u00e3o|Nilson Rojas": {
       "book": "DraftKings",
       "lines": [
-        -225,
-        185
+        -218,
+        180
       ],
       "source": "https://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600061401/competitions/401936140/odds",
-      "observed": "2026-12-10T03:00:22+00:00"
+      "observed": "2026-12-10T22:43:18+00:00"
     }
   },
   "propQuotes": {},
-  "statsRevision": "35c0f2295ca3988d81a88d09fb6a0946b1b3e5f1",
-  "asOf": "2026-12-10T03:00:22+00:00"
+  "statsRevision": "9622cb8390d6ea4c33bce1b8a04139c9b72f220d",
+  "asOf": "2026-12-10T22:43:18+00:00"
 }
