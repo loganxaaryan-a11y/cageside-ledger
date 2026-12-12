@@ -717,5 +717,169 @@
         "p_submission": 0.23951143664532643
       }
     }
+  },
+  "ufc-600061401": {
+    "name": "UFC 335: Oliveira vs. Lopes",
+    "date": "2026-12-12",
+    "firstBoutAt": "2026-12-12T22:00:00+00:00",
+    "source": "https://www.ufc.com/event/ufc-335",
+    "bouts": {
+      "Alex Pereira|Sergei Pavlovich": {
+        "a": "Alex Pereira",
+        "b": "Sergei Pavlovich",
+        "issued": "2026-12-12T07:40:00+00:00",
+        "winner": null,
+        "method": "",
+        "p_a": 0.44477228905158617,
+        "p_limited": null,
+        "p_distance": 0.2233278925942045,
+        "p_ko": 0.7433370090766879,
+        "p_submission": 0.09105513548392807
+      },
+      "Angela Hill|Shanelle Dyer": {
+        "a": "Angela Hill",
+        "b": "Shanelle Dyer",
+        "issued": "2026-12-12T07:40:00+00:00",
+        "winner": null,
+        "method": "",
+        "p_a": 0.1196097461003948,
+        "p_limited": null,
+        "p_distance": 0.7372308004125567,
+        "p_ko": 0.14166474567632747,
+        "p_submission": 0.11502234552655467
+      },
+      "Brandon Moreno|Charles Johnson": {
+        "a": "Brandon Moreno",
+        "b": "Charles Johnson",
+        "issued": "2026-12-12T07:40:00+00:00",
+        "winner": null,
+        "method": "",
+        "p_a": 0.6222384319066645,
+        "p_limited": null,
+        "p_distance": 0.710988846946704,
+        "p_ko": 0.19844162886165562,
+        "p_submission": 0.16566607462720348
+      },
+      "Charles Oliveira|Diego Lopes": {
+        "a": "Charles Oliveira",
+        "b": "Diego Lopes",
+        "issued": "2026-12-12T07:40:00+00:00",
+        "winner": null,
+        "method": "",
+        "p_a": 0.6408473366877206,
+        "p_limited": null,
+        "p_distance": 0.30633719310230173,
+        "p_ko": 0.392081094570019,
+        "p_submission": 0.2686433110460994
+      },
+      "Chase Hooper|Chris Padilla": {
+        "a": "Chase Hooper",
+        "b": "Chris Padilla",
+        "issued": "2026-12-12T07:40:00+00:00",
+        "winner": null,
+        "method": "",
+        "p_a": 0.5352769252705658,
+        "p_limited": null,
+        "p_distance": 0.4122461661296838,
+        "p_ko": 0.33619729234267803,
+        "p_submission": 0.2842365463543591
+      },
+      "Chris Gutierrez|Cody Haddon": {
+        "a": "Chris Gutierrez",
+        "b": "Cody Haddon",
+        "issued": "2026-12-12T07:40:00+00:00",
+        "winner": null,
+        "method": "",
+        "p_a": 0.2887775406192377,
+        "p_limited": null,
+        "p_distance": 0.6181176688113921,
+        "p_ko": 0.2828767515619907,
+        "p_submission": 0.10741261461787613
+      },
+      "Damian Pinas|Chris Ewert": {
+        "a": "Damian Pinas",
+        "b": "Chris Ewert",
+        "issued": "2026-12-12T07:40:00+00:00",
+        "winner": null,
+        "method": "",
+        "p_a": null,
+        "p_limited": 0.7831958596278248,
+        "p_distance": 0.31990809269769754,
+        "p_ko": 0.5146102941024602,
+        "p_submission": 0.1509516753178446
+      },
+      "Jacqueline Cavalcanti|Michelle Montague": {
+        "a": "Jacqueline Cavalcanti",
+        "b": "Michelle Montague",
+        "issued": "2026-12-12T07:40:00+00:00",
+        "winner": null,
+        "method": "",
+        "p_a": 0.6272479750421914,
+        "p_limited": null,
+        "p_distance": 0.7621264610457732,
+        "p_ko": 0.17485181959183307,
+        "p_submission": 0.11613935971452269
+      },
+      "King Green|Jared Gordon": {
+        "a": "King Green",
+        "b": "Jared Gordon",
+        "issued": "2026-12-12T07:40:00+00:00",
+        "winner": null,
+        "method": "",
+        "p_a": 0.5786273863773076,
+        "p_limited": null,
+        "p_distance": null,
+        "p_ko": null,
+        "p_submission": null
+      },
+      "Kyler Phillips|Ethyn Ewing": {
+        "a": "Kyler Phillips",
+        "b": "Ethyn Ewing",
+        "issued": "2026-12-12T07:40:00+00:00",
+        "winner": null,
+        "method": "",
+        "p_a": 0.410675512648894,
+        "p_limited": null,
+        "p_distance": 0.62160510754999,
+        "p_ko": 0.2545192034404409,
+        "p_submission": 0.11342116095642119
+      },
+      "Malcolm Wellmaker|John Yannis": {
+        "a": "Malcolm Wellmaker",
+        "b": "John Yannis",
+        "issued": "2026-12-12T07:40:00+00:00",
+        "winner": null,
+        "method": "",
+        "p_a": 0.5089160490889625,
+        "p_limited": null,
+        "p_distance": 0.48377950165636674,
+        "p_ko": 0.31918644051074874,
+        "p_submission": 0.16292943734619603
+      },
+      "Quentin Pasley|Junior Tafa": {
+        "a": "Quentin Pasley",
+        "b": "Junior Tafa",
+        "issued": "2026-12-12T07:40:00+00:00",
+        "winner": null,
+        "method": "",
+        "p_a": null,
+        "p_limited": null,
+        "p_distance": null,
+        "p_ko": null,
+        "p_submission": null
+      },
+      "Roque Concei\u00e7\u00e3o|Nilson Rojas": {
+        "a": "Roque Concei\u00e7\u00e3o",
+        "b": "Nilson Rojas",
+        "issued": "2026-12-12T07:40:00+00:00",
+        "winner": null,
+        "method": "",
+        "p_a": null,
+        "p_limited": 0.5162729977759665,
+        "p_distance": 0.4482661800208605,
+        "p_ko": 0.2961569417947619,
+        "p_submission": 0.1706121798304357
+      }
+    }
   }
 }
