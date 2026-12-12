@@ -1,0 +1,69 @@
+{
+  "model": "Recent striking v1",
+  "event": "ufc-600061401",
+  "eventDate": "2026-12-12",
+  "inputAsOf": "2026-12-12T07:40:00+00:00",
+  "bouts": [
+    {
+      "a": "Charles Oliveira",
+      "b": "Diego Lopes",
+      "cl1": 0.6408473366877206,
+      "shadow": 0.6597328484352262
+    },
+    {
+      "a": "Alex Pereira",
+      "b": "Sergei Pavlovich",
+      "cl1": 0.44477228905158617,
+      "shadow": 0.4203902504327999
+    },
+    {
+      "a": "Brandon Moreno",
+      "b": "Charles Johnson",
+      "cl1": 0.6222384319066645,
+      "shadow": 0.6321519359025386
+    },
+    {
+      "a": "King Green",
+      "b": "Jared Gordon",
+      "cl1": 0.5786273863773076,
+      "shadow": 0.6398631242149587
+    },
+    {
+      "a": "Kyler Phillips",
+      "b": "Ethyn Ewing",
+      "cl1": 0.410675512648894,
+      "shadow": 0.3636681386868878
+    },
+    {
+      "a": "Chase Hooper",
+      "b": "Chris Padilla",
+      "cl1": 0.5352769252705658,
+      "shadow": 0.48462089810525977
+    },
+    {
+      "a": "Chris Gutierrez",
+      "b": "Cody Haddon",
+      "cl1": 0.2887775406192377,
+      "shadow": 0.23807344019080665
+    },
+    {
+      "a": "Jacqueline Cavalcanti",
+      "b": "Michelle Montague",
+      "cl1": 0.6272479750421914,
+      "shadow": 0.637366702862311
+    },
+    {
+      "a": "Malcolm Wellmaker",
+      "b": "John Yannis",
+      "cl1": 0.5089160490889625,
+      "shadow": 0.4827165505054512
+    },
+    {
+      "a": "Angela Hill",
+      "b": "Shanelle Dyer",
+      "cl1": 0.1196097461003948,
+      "shadow": 0.09802536089410667
+    }
+  ],
+  "recordedAt": "2026-12-12T07:40:05.848158+00:00"
+}

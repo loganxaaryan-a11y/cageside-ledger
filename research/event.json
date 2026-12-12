@@ -39,11 +39,11 @@
     "Brandon Moreno|Charles Johnson": {
       "book": "DraftKings",
       "lines": [
-        -238,
-        195
+        -245,
+        200
       ],
       "source": "https://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600061401/competitions/401913651/odds",
-      "observed": "2026-12-08T08:19:32+00:00"
+      "observed": "2026-12-12T07:40:00+00:00"
     },
     "King Green|Jared Gordon": {
       "book": "DraftKings",
@@ -57,11 +57,11 @@
     "Damian Pinas|Chris Ewert": {
       "book": "DraftKings",
       "lines": [
-        -1350,
-        800
+        -1200,
+        750
       ],
       "source": "https://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600061401/competitions/401938150/odds",
-      "observed": "2026-12-10T03:00:22+00:00"
+      "observed": "2026-12-12T07:40:00+00:00"
     },
     "Kyler Phillips|Ethyn Ewing": {
       "book": "DraftKings",
@@ -75,11 +75,11 @@
     "Chase Hooper|Chris Padilla": {
       "book": "DraftKings",
       "lines": [
-        154,
-        -185
+        150,
+        -180
       ],
       "source": "https://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600061401/competitions/401937587/odds",
-      "observed": "2026-12-08T08:19:32+00:00"
+      "observed": "2026-12-12T07:40:00+00:00"
     },
     "Chris Gutierrez|Cody Haddon": {
       "book": "DraftKings",
@@ -111,20 +111,20 @@
     "Malcolm Wellmaker|John Yannis": {
       "book": "DraftKings",
       "lines": [
-        -162,
-        136
+        -155,
+        130
       ],
       "source": "https://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600061401/competitions/401938970/odds",
-      "observed": "2026-12-10T03:00:22+00:00"
+      "observed": "2026-12-12T07:40:00+00:00"
     },
     "Angela Hill|Shanelle Dyer": {
       "book": "DraftKings",
       "lines": [
-        225,
-        -278
+        230,
+        -285
       ],
       "source": "https://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600061401/competitions/401938971/odds",
-      "observed": "2026-12-11T14:57:00+00:00"
+      "observed": "2026-12-12T07:40:00+00:00"
     },
     "Roque Concei\u00e7\u00e3o|Nilson Rojas": {
       "book": "DraftKings",
@@ -138,5 +138,5 @@
   },
   "propQuotes": {},
   "statsRevision": "9622cb8390d6ea4c33bce1b8a04139c9b72f220d",
-  "asOf": "2026-12-11T14:57:00+00:00"
+  "asOf": "2026-12-12T07:40:00+00:00"
 }
