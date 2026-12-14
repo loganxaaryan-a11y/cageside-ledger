@@ -1,0 +1,542 @@
+{
+  "train": 3350,
+  "groups": [
+    "base",
+    "opposition",
+    "recent_striking",
+    "age_by_division"
+  ],
+  "end": "2026-12-05",
+  "development": {
+    "scores": {
+      "CL-1": {
+        "n": 635,
+        "correct": 393,
+        "picks": 602,
+        "right": 379,
+        "brier": 0.22745317705940465,
+        "logloss": 0.6462823539498969
+      },
+      "no_age": {
+        "n": 635,
+        "correct": 370,
+        "picks": 581,
+        "right": 339,
+        "brier": 0.23859454613844408,
+        "logloss": 0.6696663542766282
+      },
+      "refit": {
+        "n": 635,
+        "correct": 391,
+        "picks": 597,
+        "right": 376,
+        "brier": 0.22744124501580362,
+        "logloss": 0.6462711535926694
+      },
+      "experience": {
+        "n": 635,
+        "correct": 393,
+        "picks": 604,
+        "right": 377,
+        "brier": 0.22806629271400863,
+        "logloss": 0.6477073601410315
+      },
+      "opposition": {
+        "n": 635,
+        "correct": 394,
+        "picks": 608,
+        "right": 381,
+        "brier": 0.22408027524313454,
+        "logloss": 0.6386317421681067
+      },
+      "recent_striking": {
+        "n": 635,
+        "correct": 405,
+        "picks": 603,
+        "right": 383,
+        "brier": 0.22568425435778536,
+        "logloss": 0.6425874082124668
+      },
+      "damage": {
+        "n": 635,
+        "correct": 392,
+        "picks": 599,
+        "right": 379,
+        "brier": 0.22827964751851373,
+        "logloss": 0.6480115376351945
+      },
+      "wrestling": {
+        "n": 635,
+        "correct": 397,
+        "picks": 604,
+        "right": 379,
+        "brier": 0.22812745464148906,
+        "logloss": 0.6481006283933292
+      },
+      "inactivity": {
+        "n": 635,
+        "correct": 395,
+        "picks": 597,
+        "right": 372,
+        "brier": 0.2275633412548675,
+        "logloss": 0.6463749764362533
+      },
+      "division": {
+        "n": 635,
+        "correct": 388,
+        "picks": 600,
+        "right": 372,
+        "brier": 0.22785192138969934,
+        "logloss": 0.6470240197661739
+      },
+      "age_by_division": {
+        "n": 635,
+        "correct": 394,
+        "picks": 593,
+        "right": 373,
+        "brier": 0.22725139996898375,
+        "logloss": 0.6459694084343385
+      },
+      "all_blocks": {
+        "n": 635,
+        "correct": 402,
+        "picks": 605,
+        "right": 389,
+        "brier": 0.22503343900864917,
+        "logloss": 0.6411598753676415
+      },
+      "context": {
+        "n": 635,
+        "correct": 400,
+        "picks": 597,
+        "right": 380,
+        "brier": 0.22289679928767148,
+        "logloss": 0.6363060535571902
+      }
+    },
+    "subsets": {
+      "all_matched": {
+        "CL-1": {
+          "n": 628,
+          "correct": 390,
+          "picks": 596,
+          "right": 376,
+          "brier": 0.22747561988145482,
+          "logloss": 0.6463493520421361
+        },
+        "context": {
+          "n": 628,
+          "correct": 396,
+          "picks": 590,
+          "right": 376,
+          "brier": 0.22285234166181878,
+          "logloss": 0.636206643396319
+        },
+        "market": {
+          "n": 628,
+          "correct": 442,
+          "picks": 612,
+          "right": 434,
+          "brier": 0.20323892679936306,
+          "logloss": 0.593942603384952
+        }
+      },
+      "market70": {
+        "CL-1": {
+          "n": 192,
+          "correct": 141,
+          "picks": 188,
+          "right": 140,
+          "brier": 0.1875246414763271,
+          "logloss": 0.5613174677767555
+        },
+        "context": {
+          "n": 192,
+          "correct": 149,
+          "picks": 186,
+          "right": 144,
+          "brier": 0.17826761343727462,
+          "logloss": 0.5401693857522556
+        },
+        "market": {
+          "n": 192,
+          "correct": 160,
+          "picks": 192,
+          "right": 160,
+          "brier": 0.14269645489583335,
+          "logloss": 0.4609371435713701
+        }
+      },
+      "original_filter": {
+        "CL-1": {
+          "n": 77,
+          "correct": 56,
+          "picks": 77,
+          "right": 56,
+          "brier": 0.19141587394162474,
+          "logloss": 0.5677822385833068
+        },
+        "context": {
+          "n": 77,
+          "correct": 56,
+          "picks": 77,
+          "right": 56,
+          "brier": 0.1823810614843341,
+          "logloss": 0.5448887095118832
+        },
+        "market": {
+          "n": 77,
+          "correct": 56,
+          "picks": 77,
+          "right": 56,
+          "brier": 0.18877733194805196,
+          "logloss": 0.5614023779642421
+        }
+      },
+      "both70": {
+        "CL-1": {
+          "n": 55,
+          "correct": 49,
+          "picks": 55,
+          "right": 49,
+          "brier": 0.1255679330816267,
+          "logloss": 0.42447617576956775
+        },
+        "context": {
+          "n": 55,
+          "correct": 49,
+          "picks": 55,
+          "right": 49,
+          "brier": 0.11260852595279054,
+          "logloss": 0.3919836880819297
+        },
+        "market": {
+          "n": 55,
+          "correct": 49,
+          "picks": 55,
+          "right": 49,
+          "brier": 0.1079990178181818,
+          "logloss": 0.37926880788471995
+        }
+      },
+      "without_market": {
+        "CL-1": {
+          "n": 104,
+          "correct": 83,
+          "picks": 104,
+          "right": 83,
+          "brier": 0.16904192296624426,
+          "logloss": 0.5218228951923835
+        },
+        "context": {
+          "n": 104,
+          "correct": 83,
+          "picks": 104,
+          "right": 83,
+          "brier": 0.1632114830691958,
+          "logloss": 0.5070277272980753
+        },
+        "market": {
+          "n": 104,
+          "correct": 83,
+          "picks": 103,
+          "right": 82,
+          "brier": 0.16089356375,
+          "logloss": 0.4988178968472243
+        }
+      },
+      "thin": {
+        "CL-1": {
+          "n": 84,
+          "correct": 50,
+          "picks": 81,
+          "right": 49,
+          "brier": 0.23263044931051527,
+          "logloss": 0.6566336529932515
+        },
+        "context": {
+          "n": 84,
+          "correct": 50,
+          "picks": 81,
+          "right": 48,
+          "brier": 0.23279669938598505,
+          "logloss": 0.6572606692369191
+        }
+      },
+      "top_market": {
+        "market": {
+          "n": 55,
+          "correct": 47,
+          "picks": 55,
+          "right": 47,
+          "brier": 0.12451266999999998,
+          "logloss": 0.414859000854838
+        }
+      }
+    },
+    "start": "2023-01-14",
+    "end": "2024-12-14"
+  },
+  "later": {
+    "scores": {
+      "CL-1": {
+        "n": 625,
+        "correct": 405,
+        "picks": 597,
+        "right": 391,
+        "brier": 0.22164206681190426,
+        "logloss": 0.63377012409289
+      },
+      "no_age": {
+        "n": 625,
+        "correct": 375,
+        "picks": 582,
+        "right": 354,
+        "brier": 0.23538633988928023,
+        "logloss": 0.6628020341930299
+      },
+      "refit": {
+        "n": 625,
+        "correct": 404,
+        "picks": 598,
+        "right": 391,
+        "brier": 0.22184393755521833,
+        "logloss": 0.6342413616715638
+      },
+      "experience": {
+        "n": 625,
+        "correct": 409,
+        "picks": 595,
+        "right": 393,
+        "brier": 0.22124683223222424,
+        "logloss": 0.6327138152781422
+      },
+      "opposition": {
+        "n": 625,
+        "correct": 416,
+        "picks": 595,
+        "right": 396,
+        "brier": 0.22062968106420994,
+        "logloss": 0.6315766970902977
+      },
+      "recent_striking": {
+        "n": 625,
+        "correct": 419,
+        "picks": 596,
+        "right": 402,
+        "brier": 0.21839586498737218,
+        "logloss": 0.6268127511529586
+      },
+      "damage": {
+        "n": 625,
+        "correct": 417,
+        "picks": 590,
+        "right": 394,
+        "brier": 0.2221068725017793,
+        "logloss": 0.6348306034156341
+      },
+      "wrestling": {
+        "n": 625,
+        "correct": 409,
+        "picks": 605,
+        "right": 403,
+        "brier": 0.2217059160878434,
+        "logloss": 0.6338719389177402
+      },
+      "inactivity": {
+        "n": 625,
+        "correct": 402,
+        "picks": 608,
+        "right": 393,
+        "brier": 0.22233401059226832,
+        "logloss": 0.6351596047121711
+      },
+      "division": {
+        "n": 625,
+        "correct": 403,
+        "picks": 601,
+        "right": 392,
+        "brier": 0.22151314537419967,
+        "logloss": 0.6335296469614826
+      },
+      "age_by_division": {
+        "n": 625,
+        "correct": 407,
+        "picks": 600,
+        "right": 399,
+        "brier": 0.22117628993243274,
+        "logloss": 0.6326383707299181
+      },
+      "all_blocks": {
+        "n": 625,
+        "correct": 415,
+        "picks": 601,
+        "right": 399,
+        "brier": 0.2180699798654146,
+        "logloss": 0.6259180695959703
+      },
+      "context": {
+        "n": 625,
+        "correct": 422,
+        "picks": 601,
+        "right": 408,
+        "brier": 0.21718700138724725,
+        "logloss": 0.624011336423913
+      }
+    },
+    "subsets": {
+      "all_matched": {
+        "CL-1": {
+          "n": 571,
+          "correct": 377,
+          "picks": 546,
+          "right": 364,
+          "brier": 0.21994777258820813,
+          "logloss": 0.6302408083397559
+        },
+        "context": {
+          "n": 571,
+          "correct": 391,
+          "picks": 550,
+          "right": 378,
+          "brier": 0.21533128793449086,
+          "logloss": 0.6198966335779931
+        },
+        "market": {
+          "n": 571,
+          "correct": 401,
+          "picks": 553,
+          "right": 388,
+          "brier": 0.20283768500875657,
+          "logloss": 0.5924674678825841
+        }
+      },
+      "market70": {
+        "CL-1": {
+          "n": 199,
+          "correct": 158,
+          "picks": 193,
+          "right": 156,
+          "brier": 0.1732259416431239,
+          "logloss": 0.5307565922636417
+        },
+        "context": {
+          "n": 199,
+          "correct": 162,
+          "picks": 196,
+          "right": 161,
+          "brier": 0.1692132390225993,
+          "logloss": 0.5207687489118873
+        },
+        "market": {
+          "n": 199,
+          "correct": 167,
+          "picks": 199,
+          "right": 167,
+          "brier": 0.13972053145728644,
+          "logloss": 0.4548786329942033
+        }
+      },
+      "original_filter": {
+        "CL-1": {
+          "n": 94,
+          "correct": 75,
+          "picks": 94,
+          "right": 75,
+          "brier": 0.15968571699283765,
+          "logloss": 0.49776986415458097
+        },
+        "context": {
+          "n": 94,
+          "correct": 75,
+          "picks": 94,
+          "right": 75,
+          "brier": 0.15907421696102847,
+          "logloss": 0.4936814743459393
+        },
+        "market": {
+          "n": 94,
+          "correct": 75,
+          "picks": 94,
+          "right": 75,
+          "brier": 0.15370424744680852,
+          "logloss": 0.48263463771851073
+        }
+      },
+      "both70": {
+        "CL-1": {
+          "n": 78,
+          "correct": 67,
+          "picks": 78,
+          "right": 67,
+          "brier": 0.1377844652824018,
+          "logloss": 0.4519512726202539
+        },
+        "context": {
+          "n": 78,
+          "correct": 67,
+          "picks": 78,
+          "right": 67,
+          "brier": 0.12870280758425995,
+          "logloss": 0.4273274715626289
+        },
+        "market": {
+          "n": 78,
+          "correct": 67,
+          "picks": 78,
+          "right": 67,
+          "brier": 0.12508072192307695,
+          "logloss": 0.4197095951648599
+        }
+      },
+      "without_market": {
+        "CL-1": {
+          "n": 128,
+          "correct": 101,
+          "picks": 128,
+          "right": 101,
+          "brier": 0.16955218786842396,
+          "logloss": 0.5210956055740903
+        },
+        "context": {
+          "n": 128,
+          "correct": 101,
+          "picks": 128,
+          "right": 101,
+          "brier": 0.1637154868521682,
+          "logloss": 0.5054757309069886
+        }
+      },
+      "thin": {
+        "CL-1": {
+          "n": 94,
+          "correct": 58,
+          "picks": 90,
+          "right": 57,
+          "brier": 0.23084891794677756,
+          "logloss": 0.652476217362358
+        },
+        "context": {
+          "n": 94,
+          "correct": 59,
+          "picks": 90,
+          "right": 58,
+          "brier": 0.22855545356705814,
+          "logloss": 0.6470076012442347
+        }
+      },
+      "top_market": {
+        "market": {
+          "n": 78,
+          "correct": 68,
+          "picks": 78,
+          "right": 68,
+          "brier": 0.11649923423076923,
+          "logloss": 0.39995988977421515
+        }
+      }
+    },
+    "start": "2025-01-11",
+    "end": "2026-12-05"
+  }
+}

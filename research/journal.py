@@ -28,7 +28,7 @@ def record(row):
     quotes=e.get('propQuotes',{})
     prices=quotes.get('lines',{}).get(a['name']+'|'+b['name'],[None,None])
     ko_prices=quotes.get('fighterKO',{}).get(a['name']+'|'+b['name'],[None,None])
-    return dict(supplement_model='Supplement-1',p_limited=row.get('limited'),p_submission=props.get('submission'),p_a_sub=props.get('subA'),p_b_sub=props.get('subB'),ko_a_price=ko_prices[0],ko_b_price=ko_prices[1],prop_model='Finish-1',p_distance=props.get('distance'),p_ko=props.get('ko'),p_a_ko=props.get('koA'),p_b_ko=props.get('koB'),scheduled_rounds=props.get('rounds'),distance_yes_price=prices[0],distance_no_price=prices[1],prop_price_source=quotes.get('source') if any(prices) else None,prop_price_observed=quotes.get('observed') if any(prices) else None,model=data['model'],issued=max(e['asOf'],e.get('propAsOf',e['asOf'])),event_date=e['date'],event_id=e['id'],fighter_a=a['name'],fighter_b=b['name'],p_a=row['p'],line_a=row['lines'][0],line_b=row['lines'][1],veteran_flag=row['vet'],book=e['oddsLabel'])
+    return dict(context_model='Context-1',p_context=row.get('context'),consensus=row.get('consensus'),supplement_model='Supplement-1',p_limited=row.get('limited'),p_submission=props.get('submission'),p_a_sub=props.get('subA'),p_b_sub=props.get('subB'),ko_a_price=ko_prices[0],ko_b_price=ko_prices[1],prop_model='Finish-1',p_distance=props.get('distance'),p_ko=props.get('ko'),p_a_ko=props.get('koA'),p_b_ko=props.get('koB'),scheduled_rounds=props.get('rounds'),distance_yes_price=prices[0],distance_no_price=prices[1],prop_price_source=quotes.get('source') if any(prices) else None,prop_price_observed=quotes.get('observed') if any(prices) else None,model=data['model'],issued=max(e['asOf'],e.get('propAsOf',e['asOf'])),event_date=e['date'],event_id=e['id'],fighter_a=a['name'],fighter_b=b['name'],p_a=row['p'],line_a=row['lines'][0],line_b=row['lines'][1],veteran_flag=row['vet'],book=e['oddsLabel'])
 records=[record(r) for r in data['card']]
 fingerprint=hashlib.sha256(json.dumps([{k:v for k,v in r.items() if k!='issued'} for r in records],sort_keys=True).encode()).hexdigest()
 latest=next((x for x in index if x['id']==e['id']),None)
@@ -57,6 +57,10 @@ if len(sys.argv)>1:
             y=int((outcome=='W/L')==(first==a)) if outcome in ('W/L','L/W') else None
             p=float(r['p_a']) if r['p_a'] else None
             output.append(dict(fighter_a=r['fighter_a'],fighter_b=r['fighter_b'],winner=(r['fighter_a'] if y else r['fighter_b']) if y is not None else outcome,p_a=p,brier=(p-y)**2 if y is not None and p is not None else None,source=url))
+            if 'p_context' in r:
+                cp=float(r['p_context']) if r['p_context'] else None
+                output[-1].update(p_context=cp,consensus=r['consensus'],
+                    brier_context=(cp-y)**2 if cp is not None and y is not None else None)
             if 'p_distance' in r:
                 # Compare like-for-like when an announced round count changes.
                 match_length=bool(lab and str(lab[0])==r.get('scheduled_rounds'))

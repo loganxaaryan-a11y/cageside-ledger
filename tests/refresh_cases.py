@@ -103,3 +103,40 @@ for ref in ('invalid\tHEAD', sha+'\trefs/heads/other', ''):
         else:
             raise AssertionError('Accepted invalid history revision')
 print('Verified Git-based history resolution, API fallback and revision checks.')
+
+# Context-1 uses pre-bout values and an identical price rule on either corner.
+from context_model import changed, consensus, factors, estimate, PARAMS
+assert not changed({'division':'UFC Interim Heavyweight Title'},'Heavyweight')
+assert changed({'division':'Featherweight'},'Lightweight')
+assert consensus(.72,.6,[-350,275])
+assert consensus(.28,.4,[275,-350])
+for p,base,lines in [(.69,.55,[-350,275]),(.79,.49,[-350,275]),
+                      (.77,.68,[-125,105]),(.77,.68,[None,None]),(None,.75,[-350,275])]:
+    assert not consensus(p,base,lines)
+a=dict(age=39,elo=1614,total=2,minutes=20,sl=5,sa=4,td=.2,sub=.1,kd=1,tda=.4,
+       tdd=.8,history=[dict(date='2026-01-01',win=1)]*2,division='Heavyweight')
+b=dict(a,age=31,elo=1530,sl=4)
+prior=dict(quality=.1,minutes=10,margin=.2,damage=1,knockdowns=1,residual=8,
+           finish=1,stopped=0,defended=2,faced=3,landed=1,attempted=2)
+left,right=[prior]*2,[dict(prior,residual=-3,quality=.6)]*2
+params=json.loads(PARAMS.read_text())
+p=estimate(factors(a,b,left,right,start.date(),'Heavyweight'),params)
+q=estimate(factors(b,a,right,left,start.date(),'UFC Heavyweight Title Bout'),params)
+assert 0 < p < 1 and abs(p+q-1)<1e-12
+
+# Issue both estimates from a pre-bout snapshot. Ignore a later revised pick.
+import tempfile
+with tempfile.TemporaryDirectory() as td, patch.object(refresh,'DIST',Path(td)):
+    snaps=[]
+    for i,(stamp,forecast) in enumerate([(now.isoformat(),.72),(start.isoformat(),.28)]):
+        name=f'{i}.csv'
+        (Path(td)/name).write_text('fighter_a,fighter_b,issued,p_a,p_context,consensus\n'
+                                  f'Red,Blue,{stamp},0.61,{forecast},True\n')
+        snaps.append(dict(id='trial',asOf=stamp,file=name))
+    bout['competitors'][0]['winner']=False
+    output={}
+    with patch.object(refresh,'fetch',return_value=section):
+        refresh.settled_event(event,'test',snaps,output)
+    r=output['trial']['bouts']['Red|Blue']
+    assert r['p_context']==.72 and r['p_a']==.61 and r['consensus'] and r['status']=='void'
+print('Verified context symmetry, consensus gates, title normalization and pre-start cutoff.')

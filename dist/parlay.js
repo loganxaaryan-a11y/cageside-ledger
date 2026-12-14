@@ -4,7 +4,7 @@ let slip={}, restoredEvent='',marketType='distance', ranking='chance', slipStake
 function availableMarkets(f) {
  const koPrice=data.event.propQuotes?.fighterKO?.[cardKey(f)]||[];
  const p=f.props, quote=data.event.propQuotes?.lines?.[f.a.name+'|'+f.b.name]||[];
- const win=f.p??f.limited;
+ const win=f.context??f.p??f.limited;
  const list=[['winA',f.a.name+' wins',win,f.lines[0]],['winB',f.b.name+' wins',win==null?null:1-win,f.lines[1]]];
  if(p) list.push(['sub','Either fighter by submission',p.submission],['subA',f.a.name+' by submission',p.subA],['subB',f.b.name+' by submission',p.subB],['distance','Goes the distance',p.distance,quote[0]],['early','Ends early',1-p.distance,quote[1]],['ko','Either fighter by KO/TKO/DQ',p.ko],['koA',f.a.name+' by KO/TKO/DQ',p.koA,koPrice[0]],['koB',f.b.name+' by KO/TKO/DQ',p.koB,koPrice[1]]);
  return list.filter(v=>v[2]!=null);

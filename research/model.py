@@ -3,6 +3,7 @@ import gzip
 import csv, datetime as dt, hashlib, json, math, re, sys, unicodedata
 from collections import Counter, defaultdict
 from pathlib import Path
+import context_model as ctx
 from identity import fighter_key as norm
 from props import build_props
 from limited import winner_inputs, submission_inputs, supplement
@@ -63,6 +64,7 @@ class Fighter:
             tdd=pct('stuff','opp_tda'),sub=rate('sub',15),dist=pct('distance','sl'),kd=rate('kd',15),
             division=self.hist[-1]['division'] if self.hist else None)
 fighters=defaultdict(Fighter)
+prior=defaultdict(list)
 def setup(a,b):
     if a['age'] is None or b['age'] is None or min(a['total'],b['total'])<3: return False
     return a['age']>=35 and a['age']-b['age']>=5 and sum(h['win']==0 for h in a['history'][-3:])>=2 and sum(h['win']==1 for h in b['history'][-3:])>=2
@@ -82,6 +84,7 @@ for v in rows(DATA/'greco.csv'):
 samples=[]; supplement_rows=[]; seen=set()
 for day,bouts in sorted(bouts_by_day.items()):
     updates=[]
+    prior_updates=[]
     for v in bouts:
         if v['URL'] in seen: continue
         seen.add(v['URL'])
@@ -94,7 +97,9 @@ for day,bouts in sorted(bouts_by_day.items()):
             args=[v['WEIGHTCLASS'],int(v['TIME FORMAT'].strip()[0])]
             supplement_rows.append(dict(id=v['URL'].strip().rsplit('/',1)[-1],day=day.isoformat(),x=winner_inputs(a,b),sa=submission_inputs(a,b,*args),sb=submission_inputs(b,a,*args),y=y,sub=int(v['METHOD'].strip()=='Submission')))
         if eligible(a,b) and day.year>=2005:
-            samples.append(dict(fight_id=v["URL"].strip().rsplit("/",1)[-1],keys=(k,l),day=day.isoformat(),x=features(a,b),y=y,odds=odds.get((day.isoformat(),k,l)),vet=1 if setup(a,b) else 2 if setup(b,a) else 0))
+            samples.append(dict(fight_id=v["URL"].strip().rsplit("/",1)[-1],keys=(k,l),day=day.isoformat(),x=features(a,b),y=y,
+                context=ctx.factors(a,b,prior[k],prior[l],day,v['WEIGHTCLASS']),
+                thin=min(a['total'],b['total'])<3,odds=odds.get((day.isoformat(),k,l)),vet=1 if setup(a,b) else 2 if setup(b,a) else 0))
         ev=v['EVENT'].strip(); bout=v['BOUT'].strip()
         dur=(int(v['ROUND'])-1)*300+clock(v['TIME'].strip())
         sides=[rounds[ev,bout,key] for key in (k,l)]; stats=[Counter(),Counter()]
@@ -109,9 +114,14 @@ for day,bouts in sorted(bouts_by_day.items()):
                 for i in (0,1):
                     o=stats[1-i]; stats[i].update(sa=o['sl'],opp_tda=o['tda'],stuff=o['tda']-o['td'])
             except (ValueError,TypeError): stats=[Counter(),Counter()]
+        for key,side,opponent,i,win in [(k,a,b,0,y),(l,b,a,1,1-y)]:
+            record=ctx.prior_record(side,opponent,stats[i],stats[1-i],win,v['METHOD'].strip())
+            prior_updates.append((key,record))
         delta=32*(y-1/(1+10**((b['elo']-a['elo'])/400)))
         for key,opp,win,change,st in [(k,name2,y,delta,stats[0]),(l,name1,1-y,-delta,stats[1])]:
             updates.append((key,change,st,dict(date=day.isoformat(),opponent=opp,win=win,method=v['METHOD'].strip(),division=v['WEIGHTCLASS'].replace(' Bout','').strip(),url=v['URL'].strip().replace('http:','https:'))))
+    for key,record in prior_updates:
+        prior[key].append(record)
     for key,change,st,h in updates:
         f=fighters[key];f.elo+=change;f.stats.update(st);f.hist.append(h)
 train=[r for r in samples if r['day']<'2023-01-01']
@@ -148,16 +158,32 @@ for lo,hi in [(0.5,0.6),(0.6,0.7),(0.7,0.8),(0.8,1.001)]:
     group=[r for r in test if lo<=max(r['p'],1-r['p'])<hi]
     cal.append(dict(lo=lo,hi=min(hi,1),n=len(group),forecast=mean([max(r['p'],1-r['p']) for r in group]),actual=mean([int((r['p']>.5)==r['y']) for r in group])))
 report=dict(train=len(train),test=score(test,'p'),paired=score(matched,'p'),market=score(matched,'m'),years=[test[0]['day'],test[-1]['day']],pairedEnd=matched[-1]['day'],vet=cohort(matched,lambda r: 1 if r['vet']==1 else 0 if r['vet']==2 else None),longshot=cohort(matched,underdog),cal=cal)
+if '--context-study' in sys.argv:
+    from context_study import study
+    comparison,params=study(samples,model.coef_[0])
+    print(json.dumps(dict(report=comparison,parameters=params),indent=2,allow_nan=False))
+    sys.exit(0)
+params=json.loads(ctx.PARAMS.read_text())
 card=[]
 for i,r in enumerate(rows(ROOT/'research/card.csv')):
     a,b=[fighters[norm(n)].snapshot(n,cutoff) for n in (r['fighter_a'],r['fighter_b'])]
-    card.append(dict(a=a,b=b,division=r['division'],lines=[int(r[c]) if r[c] else None for c in ('odds_a','odds_b')],p=predict(features(a,b)) if eligible(a,b) else None,vet=setup(a,b) or setup(b,a),divisionChange=any(s['division'] and r['division'].lower()!=s['division'].lower() for s in (a,b))))
+    card.append(dict(a=a,b=b,division=r['division'],lines=[int(r[c]) if r[c] else None for c in ('odds_a','odds_b')],p=predict(features(a,b)) if eligible(a,b) else None,vet=setup(a,b) or setup(b,a),divisionChange=any(ctx.changed(s,r['division']) for s in (a,b))))
+    f=card[-1]
+    if f['p'] is not None:
+        ha,hb=[prior[norm(s['name'])] for s in (a,b)]
+        blocks=ctx.factors(a,b,ha,hb,cutoff,r['division'])
+        f['context']=ctx.estimate(blocks,params)
+        f['consensus']=ctx.consensus(f['context'],f['p'],f['lines'])
+        for s,h in [(a,ha),(b,hb)]:
+            s['lastFiveOppElo']=round(1500+100*mean([v['quality'] for v in h[-5:]]))
+            s['daysAway']=(cutoff-dt.date.fromisoformat(s['history'][-1]['date'])).days
 report_path=ROOT/'research/report-v1.json'
 if report_path.exists():
     report=json.loads(report_path.read_text())
 else:
     report_path.write_text(json.dumps(report,indent=2))
 out=dict(report=report,card=card,event=event,model='CL-1',statsThrough=max(bouts_by_day).isoformat())
+out['contextStudy']=json.loads((ROOT/'research/context-report.json').read_text())['later']
 out['propValidation']=build_props(DATA,events,cutoff,card,rows(ROOT/'research/card.csv'),ambiguous)
 out['supplementValidation']=supplement(supplement_rows,card,{r['fight_id']:r['p'] for r in test})
 closing_path=ROOT/'research/inputs/closing-market.json.gz'
