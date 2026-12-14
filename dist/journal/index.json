@@ -1,5 +1,15 @@
 [
   {
+    "id": "ufc-600062421",
+    "event": "UFC Fight Night: Rodriguez vs Garcia",
+    "date": "2027-01-16",
+    "asOf": "2026-12-14T03:08:36+00:00",
+    "file": "journal/ufc-600062421-20261214T030836.csv",
+    "count": 13,
+    "issued": 7,
+    "fingerprint": "78cfb125d1fc82b2f56174a73a0903b04d42b805a2b4ce068886f55e0160534b"
+  },
+  {
     "id": "ufc-600061401",
     "event": "UFC 335: Oliveira vs Lopes",
     "date": "2026-12-12",
@@ -7,7 +17,9 @@
     "file": "journal/ufc-600061401-20261212T074000.csv",
     "count": 13,
     "issued": 10,
-    "fingerprint": "c82d026711a2199530d719fb886110c0ebf3abefb22829074ce6afd3fcaa85d6"
+    "fingerprint": "c82d026711a2199530d719fb886110c0ebf3abefb22829074ce6afd3fcaa85d6",
+    "scored": "journal/ufc-600061401-20261212T074000-results-ab36d4022e.csv",
+    "result": "journal/ufc-600061401-20261212T074000-results-ab36d4022e.csv"
   },
   {
     "id": "ufc-600061401",
@@ -17,7 +29,9 @@
     "file": "journal/ufc-600061401-20261211T145700.csv",
     "count": 13,
     "issued": 10,
-    "fingerprint": "160dd49f655d8a37dfaf56ddac0880aac8c8f023f47e152763b4cb2304230392"
+    "fingerprint": "160dd49f655d8a37dfaf56ddac0880aac8c8f023f47e152763b4cb2304230392",
+    "scored": "journal/ufc-600061401-20261211T145700-results-3a7f348b15.csv",
+    "result": "journal/ufc-600061401-20261211T145700-results-3a7f348b15.csv"
   },
   {
     "id": "ufc-600061401",
@@ -27,7 +41,9 @@
     "file": "journal/ufc-600061401-20261210T224318.csv",
     "count": 13,
     "issued": 10,
-    "fingerprint": "680d15dc4ea8a868d45a490de6e5ce6818dea8817229f3c7e19829fb00eb5853"
+    "fingerprint": "680d15dc4ea8a868d45a490de6e5ce6818dea8817229f3c7e19829fb00eb5853",
+    "scored": "journal/ufc-600061401-20261210T224318-results-8d629cbc96.csv",
+    "result": "journal/ufc-600061401-20261210T224318-results-8d629cbc96.csv"
   },
   {
     "id": "ufc-600061401",
@@ -37,7 +53,9 @@
     "file": "journal/ufc-600061401-20261210T030022.csv",
     "count": 13,
     "issued": 10,
-    "fingerprint": "b2e3986ecbc255b81d4d90c2b506185e605992f817b0740d85582bead8bdd367"
+    "fingerprint": "b2e3986ecbc255b81d4d90c2b506185e605992f817b0740d85582bead8bdd367",
+    "scored": "journal/ufc-600061401-20261210T030022-results-8d629cbc96.csv",
+    "result": "journal/ufc-600061401-20261210T030022-results-8d629cbc96.csv"
   },
   {
     "id": "ufc-600061401",
@@ -47,7 +65,9 @@
     "file": "journal/ufc-600061401-20261209T112121.csv",
     "count": 13,
     "issued": 10,
-    "fingerprint": "b2527d27f5a65c3b7ea1b94aa346596c2ed7b3431e8cf4f7b6b385e47ceebb16"
+    "fingerprint": "b2527d27f5a65c3b7ea1b94aa346596c2ed7b3431e8cf4f7b6b385e47ceebb16",
+    "scored": "journal/ufc-600061401-20261209T112121-results-8d629cbc96.csv",
+    "result": "journal/ufc-600061401-20261209T112121-results-8d629cbc96.csv"
   },
   {
     "id": "ufc-600061401",
@@ -57,7 +77,9 @@
     "file": "journal/ufc-600061401-20261208T233304.csv",
     "count": 13,
     "issued": 10,
-    "fingerprint": "79e782e3eac3fbdfd36a0ef28ad3a12440d31b443a3df207172c7c94e7de734a"
+    "fingerprint": "79e782e3eac3fbdfd36a0ef28ad3a12440d31b443a3df207172c7c94e7de734a",
+    "scored": "journal/ufc-600061401-20261208T233304-results-3a7f348b15.csv",
+    "result": "journal/ufc-600061401-20261208T233304-results-3a7f348b15.csv"
   },
   {
     "id": "ufc-600061401",
@@ -67,7 +89,9 @@
     "file": "journal/ufc-600061401-20261208T173238.csv",
     "count": 13,
     "issued": 10,
-    "fingerprint": "a42bd056187eeba909a22cc389f2de6d5f3b6e7ede721fca0e55497d336ca2fb"
+    "fingerprint": "a42bd056187eeba909a22cc389f2de6d5f3b6e7ede721fca0e55497d336ca2fb",
+    "scored": "journal/ufc-600061401-20261208T173238-results-6ceabdd213.csv",
+    "result": "journal/ufc-600061401-20261208T173238-results-6ceabdd213.csv"
   },
   {
     "id": "ufc-600061401",
@@ -77,7 +101,9 @@
     "file": "journal/ufc-600061401-20261208T084855.csv",
     "count": 13,
     "issued": 10,
-    "fingerprint": "8e5327d27f509bb8e191cbbececdca94144c8c83f09ff66cb462b31c04704290"
+    "fingerprint": "8e5327d27f509bb8e191cbbececdca94144c8c83f09ff66cb462b31c04704290",
+    "scored": "journal/ufc-600061401-20261208T084855-results-6ceabdd213.csv",
+    "result": "journal/ufc-600061401-20261208T084855-results-6ceabdd213.csv"
   },
   {
     "id": "ufc-600061401",
@@ -87,7 +113,9 @@
     "file": "journal/ufc-600061401-20261208T084254.csv",
     "count": 13,
     "issued": 10,
-    "fingerprint": "46de3df0f708281633c04cc798de2af23b6afc81be4d733bf83cbbf8a779a29b"
+    "fingerprint": "46de3df0f708281633c04cc798de2af23b6afc81be4d733bf83cbbf8a779a29b",
+    "scored": "journal/ufc-600061401-20261208T084254-results-fed2c436a7.csv",
+    "result": "journal/ufc-600061401-20261208T084254-results-fed2c436a7.csv"
   },
   {
     "id": "ufc-600061401",
@@ -97,7 +125,9 @@
     "file": "journal/ufc-600061401-20261208T082425.csv",
     "count": 13,
     "issued": 10,
-    "fingerprint": "001fcf9993aca29583ba4014164ca1a610a1cc2362fdad385b7b14726a31ab46"
+    "fingerprint": "001fcf9993aca29583ba4014164ca1a610a1cc2362fdad385b7b14726a31ab46",
+    "scored": "journal/ufc-600061401-20261208T082425-results-32fe27ce21.csv",
+    "result": "journal/ufc-600061401-20261208T082425-results-32fe27ce21.csv"
   },
   {
     "id": "ufc-600061401",
@@ -107,7 +137,9 @@
     "file": "journal/ufc-600061401-20261208T081932.csv",
     "count": 13,
     "issued": 10,
-    "fingerprint": "8e5327d27f509bb8e191cbbececdca94144c8c83f09ff66cb462b31c04704290"
+    "fingerprint": "8e5327d27f509bb8e191cbbececdca94144c8c83f09ff66cb462b31c04704290",
+    "scored": "journal/ufc-600061401-20261208T081932-results-6ceabdd213.csv",
+    "result": "journal/ufc-600061401-20261208T081932-results-6ceabdd213.csv"
   },
   {
     "id": "ufc-saudi-arabia-20261205",
