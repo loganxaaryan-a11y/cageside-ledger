@@ -67,14 +67,24 @@ def official_url(event):
 def official_card(page):
     doc = html.fromstring(page)
     bouts, starts = [], []
-    for group in GROUPS:
-        nodes = doc.xpath('//*[@id=$group]//*[@data-fmid]', group=group)
+    sections = [(group, doc.xpath('//*[@id=$group]//*[@data-fmid]', group=group))
+                for group in GROUPS]
+    if not any(nodes for _, nodes in sections):
+        # Before broadcast groups are assigned UFC posts one combined list.
+        # Exclude promotional tiles elsewhere on the page with the same IDs.
+        nodes = doc.xpath('//*[contains(concat(" ",normalize-space(@class)," ")," view-event-fights ")]//*[@data-fmid]')
+        sections = [('unassigned', nodes)]
+    for group, nodes in sections:
         if not nodes:
             continue
-        times = doc.xpath('//*[@id=$group]//*[contains(@class,"broadcaster__time")]/@data-timestamp', group=group)
+        if group == 'unassigned':
+            times = doc.xpath('//*[contains(@class,"listing-viewing-option__time")]/@data-timestamp')
+        else:
+            times = doc.xpath('//*[@id=$group]//*[contains(@class,"broadcaster__time")]/@data-timestamp', group=group)
+        times = [int(t) for t in times if t.isdigit() and int(t)>0]
         if not times:
             raise ValueError(f'Missing start time for {group}')
-        starts.append(int(times[0]))
+        starts.append(min(times))
         for node in nodes:
             names = [' '.join(n.text_content().split()) for n in node.xpath('.//*[contains(@class,"corner-name--")]')]
             if len(names) != 2 or not all(names):
@@ -85,6 +95,11 @@ def official_card(page):
                 if node.xpath('.//*[contains(@class,$side)]//*[contains(@class,"outcome--win")]',side='corner-body--'+side):
                     winner = name
             method = node.xpath('string(.//*[contains(@class,"result-text method")])').strip()
+            # The stoppage reason (e.g. "Could Not Continue") is not the ruling.
+            if not winner and node.xpath('.//*[contains(@class,"outcome--no-contest")]'):
+                method = 'No Contest'
+            elif not winner and node.xpath('.//*[contains(@class,"outcome--draw")]'):
+                method = 'Draw'
             bouts.append(dict(names=names, group=group, division=division, winner=winner, method=method))
     if not bouts or len({pair(b['names']) for b in bouts}) != len(bouts):
         raise ValueError('Missing or duplicate UFC bouts')
@@ -121,6 +136,10 @@ def current_card(event, old, now):
     if abs(start - instant(event['date'])) > dt.timedelta(hours=8) or start <= now:
         raise ValueError('Unverified future start')
     matches = scoreboard_bouts(event)
+    unassigned = fights[0]['group'] == 'unassigned'
+    if unassigned and (start != instant(event['date']) or
+                       {pair(f['names']) for f in fights} != set(matches)):
+        raise ValueError('Combined UFC card does not match ESPN start or matchups')
     old_quotes = old.get('moneylines', {}) if old.get('espnId') == event['id'] else {}
     divisions = {'Flyweight','Bantamweight','Featherweight','Lightweight','Welterweight',
                  'Middleweight','Light Heavyweight','Heavyweight','Catchweight',
@@ -163,7 +182,7 @@ def current_card(event, old, now):
     meta = dict(id=old['id'] if old.get('date') == start.date().isoformat() else 'ufc-'+event['id'],
                 espnId=event['id'], event=title, date=start.date().isoformat(),
                 firstBoutAt=start.isoformat(), venue=venue['fullName']+' · '+venue['address']['city'],
-                mainCount=sum(f['group']=='main-card' for f in fights), oddsLabel='DraftKings via ESPN · paired current moneylines',
+                mainCount=None if unassigned else sum(f['group']=='main-card' for f in fights), oddsLabel='DraftKings via ESPN · paired current moneylines',
                 sources=[['Official card and start',url],['ESPN event',event['links'][0]['href']]],
                 moneylines={'|'.join(f['names']):q for f,(_,q) in zip(fights,parsed) if q}, propQuotes={})
     return meta, [r for r,q in parsed]
@@ -199,8 +218,9 @@ def settled_event(event, url, snapshots, archive):
                 entry['winner'] = next(n for n in names if fighter_key(n)==fighter_key(winners[0]))
                 method=f['method']
                 entry['method']='Decision' if method.startswith('Decision -') else method
-            elif re.search('draw|no contest',f['method'],re.I):
-                entry['method']=f['method']
+            elif (not f['winner'] and all(c.get('winner') is False for c in b['competitors'])
+                  and re.search('draw|no contest',f['method'],re.I)):
+                entry.update(status='void',method=f['method'])
         elif not f and not b and event['status']['type']['completed'] and set(actual)==set(matches):
             entry.update(status='void',method='Void · absent from both final cards')
         if entry['winner'] or entry['method'] or '|'.join(names) not in rows:
