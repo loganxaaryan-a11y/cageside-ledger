@@ -19,6 +19,27 @@
   ],
   "moneylines": {},
   "propQuotes": {},
+  "winnerRevision": "Context-1",
+  "scouting": {
+    "Yair Rodriguez": {
+      "pair": [
+        "Yair Rodriguez",
+        "Steve Garcia"
+      ],
+      "fighter": "Yair Rodriguez",
+      "note": "Rodriguez described a 21-month break involving wrist surgery, rehabilitation and a second injury. He also said Garcia\u2019s injury moved the bout from December to January. Neither report establishes current fitness.",
+      "source": "https://www.mmamania.com/latest-news/489415/ufc-dallas-yair-rodriguez-opens-up-about-rough-21-month-layoff-my-income-is-through-fighting"
+    },
+    "Roberto Soldi\u0107": {
+      "pair": [
+        "Daniel Rodriguez",
+        "Roberto Soldi\u0107"
+      ],
+      "fighter": "Roberto Soldi\u0107",
+      "note": "Soldi\u0107 held KSW titles at welterweight and middleweight and competed in ONE before joining the UFC. His one qualifying UFC fight understates his professional experience.",
+      "source": "https://www.mmafighting.com/ufc/520233/roberto-soldic-vs-daniel-rodriguez-targeted-for-ufc-dallas"
+    }
+  },
   "statsRevision": "32a944381ee622963a979cc40fa6a9c12d401f4e",
-  "asOf": "2026-12-14T03:08:36+00:00"
+  "asOf": "2026-12-14T03:24:21+00:00"
 }
