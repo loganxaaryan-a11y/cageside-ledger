@@ -86,3 +86,20 @@ for pending in (settle(section,False),settle(section,True,True),
                 settle(section.replace('outcome--no-contest','unconfirmed'),True)):
     assert not pending.get('status') and not pending['method'] and not pending['winner']
 print('Verified grouped and unassigned cards, first start, conflicts and no-contest settlement.')
+
+sha = 'a' * 40
+with patch.object(refresh.subprocess, 'check_output', return_value=sha+'\tHEAD\n'), \
+     patch.object(refresh, 'fetch', side_effect=AssertionError('Unnecessary API request')):
+    assert refresh.history_revision('owner/test') == sha
+with patch.object(refresh.subprocess, 'check_output', side_effect=OSError()), \
+     patch.object(refresh, 'fetch', return_value=json.dumps({'sha':sha})):
+    assert refresh.history_revision('owner/test') == sha
+for ref in ('invalid\tHEAD', sha+'\trefs/heads/other', ''):
+    with patch.object(refresh.subprocess, 'check_output', return_value=ref):
+        try:
+            refresh.history_revision('owner/test')
+        except ValueError:
+            pass
+        else:
+            raise AssertionError('Accepted invalid history revision')
+print('Verified Git-based history resolution, API fallback and revision checks.')
