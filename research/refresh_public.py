@@ -228,11 +228,28 @@ def settled_event(event, url, snapshots, archive):
     record['bouts']=dict(sorted(rows.items()))
 
 
+def history_revision(upstream):
+    # Hosted runners can exhaust the shared anonymous GitHub API quota.
+    # Resolve the exact public revision via Git, without fetching the repository.
+    try:
+        ref = subprocess.check_output(
+            ['git', 'ls-remote', '--exit-code', f'https://github.com/{upstream}.git', 'HEAD'],
+            text=True, timeout=30
+        ).strip()
+    except (OSError, subprocess.SubprocessError):
+        sha = json.loads(fetch(f'https://api.github.com/repos/{upstream}/commits/HEAD'))['sha']
+    else:
+        sha, _, name = ref.partition('\t')
+        if name != 'HEAD':
+            raise ValueError('Unexpected history ref')
+    if not re.fullmatch('[0-9a-f]{40}', sha):
+        raise ValueError('Invalid history revision')
+    return sha
+
+
 def histories(folder):
     upstream='Greco1899/scrape_ufc_stats'
-    sha=json.loads(fetch(f'https://api.github.com/repos/{upstream}/commits/HEAD'))['sha']
-    if not re.fullmatch('[0-9a-f]{40}',sha):
-        raise ValueError('Invalid history revision')
+    sha=history_revision(upstream)
     def download(item):
         key,name=item
         data=fetch(f'https://raw.githubusercontent.com/{upstream}/{sha}/ufc_{name}.csv')
