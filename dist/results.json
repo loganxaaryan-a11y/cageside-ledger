@@ -777,12 +777,13 @@
         "b": "Chris Padilla",
         "issued": "2026-12-12T07:40:00+00:00",
         "winner": null,
-        "method": "",
+        "method": "No Contest",
         "p_a": 0.5352769252705658,
         "p_limited": null,
         "p_distance": 0.4122461661296838,
         "p_ko": 0.33619729234267803,
-        "p_submission": 0.2842365463543591
+        "p_submission": 0.2842365463543591,
+        "status": "void"
       },
       "Chris Gutierrez|Cody Haddon": {
         "a": "Chris Gutierrez",

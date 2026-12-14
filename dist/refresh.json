@@ -3,5 +3,7 @@
   "status": "Verified",
   "eventId": "ufc-600061401",
   "priced": 13,
-  "bouts": 13
+  "bouts": 13,
+  "cardFailed": true,
+  "resultsFailed": false
 }
