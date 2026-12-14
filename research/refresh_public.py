@@ -18,6 +18,7 @@ from urllib.request import Request, urlopen
 
 from lxml import html
 from identity import fighter_key
+from context_model import consensus
 
 ROOT = Path(__file__).resolve().parents[1]
 RESEARCH = ROOT / 'research'
@@ -185,6 +186,10 @@ def current_card(event, old, now):
                 mainCount=None if unassigned else sum(f['group']=='main-card' for f in fights), oddsLabel='DraftKings via ESPN · paired current moneylines',
                 sources=[['Official card and start',url],['ESPN event',event['links'][0]['href']]],
                 moneylines={'|'.join(f['names']):q for f,(_,q) in zip(fights,parsed) if q}, propQuotes={})
+    meta['winnerRevision']='Context-1'
+    notes=json.loads((RESEARCH/'scouting.json').read_text()).get(event['id'],[])
+    pairs={pair(f['names']) for f in fights}
+    meta['scouting']={n['fighter']:n for n in notes if pair(n['pair']) in pairs}
     return meta, [r for r,q in parsed]
 
 
@@ -212,6 +217,8 @@ def settled_event(event, url, snapshots, archive):
         entry = dict(a=a,b=other,issued=r['issued'] if r else None, winner=None,method='')
         for field in ('p_a','p_limited','p_distance','p_ko','p_submission'):
             entry[field] = float(r[field]) if r and r.get(field) else None
+        if r and r.get('p_context'):
+            entry.update(p_context=float(r['p_context']),consensus=r.get('consensus')=='True')
         if f and b and b['status']['type']['completed']:
             winners = [c['athlete']['displayName'] for c in b['competitors'] if c.get('winner')]
             if len(winners)==1 and f['winner'] and fighter_key(winners[0])==fighter_key(f['winner']):
@@ -271,8 +278,11 @@ def validate(data,rows):
     for expected,f in zip(rows,data['card']):
         if [expected['fighter_a'],expected['fighter_b']] != [f['a']['name'],f['b']['name']] or f['lines'] != [expected['odds_a'],expected['odds_b']]:
             raise ValueError('Fighter or price order changed')
+        if f.get('p') is not None and (f.get('context') is None or
+                f.get('consensus') != consensus(f['context'],f['p'],f['lines'])):
+            raise ValueError('Missing context estimate or inconsistent consensus')
         props=f.get('props',{})
-        for p in [f.get('p'),f.get('limited'),*[props.get(k) for k in ('distance','ko','koA','koB','submission','subA','subB')]]:
+        for p in [f.get('p'),f.get('context'),f.get('limited'),*[props.get(k) for k in ('distance','ko','koA','koB','submission','subA','subB')]]:
             if p is not None and not 0<=p<=1:
                 raise ValueError('Invalid model probability')
         for total,a,b in [('submission','subA','subB'),('ko','koA','koB')]:
