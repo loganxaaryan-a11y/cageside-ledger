@@ -5,7 +5,7 @@
   "date": "2027-01-16",
   "firstBoutAt": "2027-01-16T22:00:00+00:00",
   "venue": "American Airlines Center \u00b7 Dallas",
-  "mainCount": null,
+  "mainCount": 6,
   "oddsLabel": "DraftKings via ESPN \u00b7 paired current moneylines",
   "sources": [
     [
@@ -41,5 +41,5 @@
     }
   },
   "statsRevision": "32a944381ee622963a979cc40fa6a9c12d401f4e",
-  "asOf": "2026-12-14T03:24:21+00:00"
+  "asOf": "2026-12-15T13:55:57+00:00"
 }
