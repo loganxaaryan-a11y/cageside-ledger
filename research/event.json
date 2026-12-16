@@ -17,7 +17,17 @@
       "https://www.espn.com/mma/fightcenter/_/id/600062421/league/ufc"
     ]
   ],
-  "moneylines": {},
+  "moneylines": {
+    "Yair Rodriguez|Steve Garcia": {
+      "book": "DraftKings",
+      "lines": [
+        -105,
+        -115
+      ],
+      "source": "https://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600062421/competitions/401932014/odds",
+      "observed": "2026-12-16T08:33:45+00:00"
+    }
+  },
   "propQuotes": {},
   "winnerRevision": "Context-1",
   "scouting": {
@@ -41,5 +51,5 @@
     }
   },
   "statsRevision": "32a944381ee622963a979cc40fa6a9c12d401f4e",
-  "asOf": "2026-12-15T13:55:57+00:00"
+  "asOf": "2026-12-16T08:33:45+00:00"
 }

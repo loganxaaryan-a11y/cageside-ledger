@@ -1,0 +1,51 @@
+{
+  "model": "Recent striking v1",
+  "event": "ufc-600062421",
+  "eventDate": "2027-01-16",
+  "inputAsOf": "2026-12-16T08:33:45+00:00",
+  "bouts": [
+    {
+      "a": "Yair Rodriguez",
+      "b": "Steve Garcia",
+      "cl1": 0.48888829718487276,
+      "shadow": 0.47606470824170316
+    },
+    {
+      "a": "Chidi Njokuani",
+      "b": "Ignacio Bahamondes",
+      "cl1": 0.3324244874547308,
+      "shadow": 0.3694368587493692
+    },
+    {
+      "a": "Geoff Neal",
+      "b": "Chris Curtis",
+      "cl1": 0.5806273691402846,
+      "shadow": 0.5712767497013427
+    },
+    {
+      "a": "Diego Ferreira",
+      "b": "MarQuel Mederos",
+      "cl1": 0.33930593242395785,
+      "shadow": 0.3517378932537341
+    },
+    {
+      "a": "Gilbert Urbina",
+      "b": "Robert Valentin",
+      "cl1": 0.629257888939141,
+      "shadow": 0.6393712379693981
+    },
+    {
+      "a": "Ryan Spann",
+      "b": "Louie Sutherland",
+      "cl1": 0.42125731949769374,
+      "shadow": 0.4093487909395562
+    },
+    {
+      "a": "Sam Hughes",
+      "b": "Karolina Kowalkiewicz",
+      "cl1": 0.6549459116559148,
+      "shadow": 0.6921751049795561
+    }
+  ],
+  "recordedAt": "2026-12-16T08:33:51.281003+00:00"
+}

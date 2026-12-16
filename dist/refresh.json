@@ -1,8 +1,8 @@
 {
-  "checkedAt": "2026-12-15T13:55:57+00:00",
+  "checkedAt": "2026-12-16T08:33:45+00:00",
   "status": "Verified",
   "eventId": "ufc-600062421",
-  "priced": 0,
+  "priced": 1,
   "bouts": 13,
   "cardFailed": false,
   "resultsFailed": false
