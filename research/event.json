@@ -21,11 +21,11 @@
     "Yair Rodriguez|Steve Garcia": {
       "book": "DraftKings",
       "lines": [
-        100,
-        -120
+        105,
+        -125
       ],
       "source": "https://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600062421/competitions/401932014/odds",
-      "observed": "2026-12-16T21:03:57+00:00"
+      "observed": "2026-12-17T05:51:41+00:00"
     }
   },
   "propQuotes": {},
@@ -51,5 +51,5 @@
     }
   },
   "statsRevision": "32a944381ee622963a979cc40fa6a9c12d401f4e",
-  "asOf": "2026-12-16T21:03:57+00:00"
+  "asOf": "2026-12-17T05:51:41+00:00"
 }
