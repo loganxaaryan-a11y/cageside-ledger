@@ -3,6 +3,16 @@
     "id": "ufc-600062421",
     "event": "UFC Fight Night: Rodriguez vs Garcia",
     "date": "2027-01-16",
+    "asOf": "2026-12-17T22:04:55+00:00",
+    "file": "journal/ufc-600062421-20261217T220455.csv",
+    "count": 13,
+    "issued": 7,
+    "fingerprint": "27fa2b7e13689f3ba0c1a24205650069c7d284748443622c340612ea6e050ac9"
+  },
+  {
+    "id": "ufc-600062421",
+    "event": "UFC Fight Night: Rodriguez vs Garcia",
+    "date": "2027-01-16",
     "asOf": "2026-12-17T13:03:20+00:00",
     "file": "journal/ufc-600062421-20261217T130320.csv",
     "count": 11,
