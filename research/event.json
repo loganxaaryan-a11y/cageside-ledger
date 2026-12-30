@@ -26,6 +26,15 @@
       ],
       "source": "https://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600062421/competitions/401932014/odds",
       "observed": "2026-12-17T22:04:55+00:00"
+    },
+    "Daniel Rodriguez|Roberto Soldi\u0107": {
+      "book": "DraftKings",
+      "lines": [
+        455,
+        -625
+      ],
+      "source": "https://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600062421/competitions/401934435/odds",
+      "observed": "2026-12-30T06:24:48+00:00"
     }
   },
   "propQuotes": {},
@@ -51,5 +60,5 @@
     }
   },
   "statsRevision": "32a944381ee622963a979cc40fa6a9c12d401f4e",
-  "asOf": "2026-12-17T22:04:55+00:00"
+  "asOf": "2026-12-30T06:24:48+00:00"
 }
