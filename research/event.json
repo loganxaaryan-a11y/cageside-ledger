@@ -30,11 +30,11 @@
     "Daniel Rodriguez|Roberto Soldi\u0107": {
       "book": "DraftKings",
       "lines": [
-        455,
-        -625
+        550,
+        -800
       ],
       "source": "https://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600062421/competitions/401934435/odds",
-      "observed": "2026-12-30T06:24:48+00:00"
+      "observed": "2027-01-02T09:35:16+00:00"
     }
   },
   "propQuotes": {},
@@ -60,5 +60,5 @@
     }
   },
   "statsRevision": "32a944381ee622963a979cc40fa6a9c12d401f4e",
-  "asOf": "2026-12-30T06:24:48+00:00"
+  "asOf": "2027-01-02T09:35:16+00:00"
 }
